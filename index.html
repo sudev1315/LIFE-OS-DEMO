@@ -2472,7 +2472,7 @@ const DEMO_TICK = new Set(['habitLogs', 'medLogs', 'careRoutines', 'careLogs', '
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.49.5', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.50.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -5085,6 +5085,7 @@ wn_v1492|Settings fixes: hidden sections can be shown again, page stays in place
 wn_v1493|Settings always opens on the General tab|Settings எப்போதும் General tab-ல் திறக்கும்|||
 wn_v1494|Home top gear button now opens Settings on the General tab|Home மேல் gear button இப்போ Settings-ஐ General tab-ல் திறக்கும்|||
 wn_v1495|Voice assistant announces each tab only once until the app is reopened|Voice assistant ஒவ்வொரு tab-ஐயும் app மீண்டும் திறக்கும் வரை ஒரு முறை மட்டுமே சொல்லும்|||
+wn_v1500|Voice: your words show live while you speak. Ask "who is the founder", say "catch me" / "follow me" / "stay there", open any Settings section by voice ("open language settings") in any language, and ask questions about the page you are on.|Voice: நீ பேசும்போதே வார்த்தைகள் live-ஆ தெரியும். "who is the founder", "catch me" / "follow me" / "stay there", "open language settings" போன்ற Settings voice commands (எந்த மொழியிலும்), இப்போ இருக்கிற page பத்தி கேள்விகள்.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -12409,6 +12410,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.50.0', date: '2026-12-31', items: ['wn_v1500'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.5', date: '2026-12-31', items: ['wn_v1495'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.4', date: '2026-12-31', items: ['wn_v1494'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.3', date: '2026-12-31', items: ['wn_v1493'] },
@@ -13584,7 +13586,7 @@ function vaHfStart() {
       /* "wait" / "stop" cuts the assistant off immediately, even before the sentence is final */
       if (VA.speaking && /\b(wait|stop|hold on|pause)\b|வெயிட்|வெய்ட்|ஸ்டாப்|நிறுத்து|நில்லு|பொறு|വെയ്റ്റ്|നിർത്ത|നിൽക്ക|സ്റ്റോപ്പ്/.test(tx)) { vaStop(); continue; }
       if (VA.always && VA.speaking) continue;   /* do not listen to its own voice */
-      if (!r.isFinal) continue; if (tx === lastFinal) continue; lastFinal = tx;
+      if (!r.isFinal) { /* live text while speaking: only when the wake word was said, it is armed, or always-listening is on */ try { if (HF.armed && Date.now() < HF.armed || VA.always || HF_WAKE.some(x => tx.includes(x))) vaCapMe(tx, false); } catch (x) { } continue; } if (tx === lastFinal) continue; lastFinal = tx;
       const w = HF_WAKE.find(x => tx.includes(x));
       if (w) { const rest = tx.slice(tx.indexOf(w) + w.length).replace(/^[\s,.!?]+/, ''); HF.armed = Date.now() + 9000; vaStop();
         if (rest.length > 1) { HF.armed = 0; VA.conf = (r[0] && r[0].confidence) || 0; vaHandleHeard(rest, false); } else { try { sound && sound('click'); } catch (x) { } vaStatus(vt('Yes? I\'m listening…', 'சொல்லு, கேட்டுகிட்டு இருக்கேன்…'), 'ok'); vaSpeak([['Yes?', 'சொல்லு?', 'പറയൂ?'][VLI[vaCfg().lang] || 0]], { force: true, quiet: true }); } continue; }
@@ -15371,6 +15373,103 @@ vaHandleHeard = function (text, strict) {
   brAdd({ id: 'habitsAsk', fn: () => { const hs = DB.all('habits').filter(x => !x.archived && !x.endDate), n = hs.length, td = todayStr(), done = hs.filter(x => { const l = DB.get('habitLogs', logKey(x.id, td)); return l && l.status === 'done'; }).length;
       brSay([`You have ${n} ${vaPl(n, 'habit', 'habits')}. ${done} done today, ${Math.max(0, n - done)} left.`, `${n} habits இருக்கு. இன்னைக்கு ${done} முடிஞ்சது, ${Math.max(0, n - done)} மீதம்.`, `${n} ശീലങ്ങൾ ഉണ്ട്. ഇന്ന് ${done} ചെയ്തു, ${Math.max(0, n - done)} ബാക്കി.`], 'normal', { think: 500 }); },
     test: s => hasAny(s, W.habit) && asks(s) });
+})();
+
+/* 46c-voice-v150.js */
+/* v1.50: live words, "who is the founder", catch me / follow me / stay there, "open <settings section>" in any language,
+   and questions about the page you are on. Works through the same robot brain; answers in the chosen voice language. */
+(function () {
+  const has = (s, a) => a.some(w => s.includes(w));
+  const SETW = ['settings', 'setting', 'செட்டிங்', 'செட்டிங்ஸ்', 'செட்டிங்க்ஸ்', 'அமைப்பு', 'அமைப்புகள்', 'ക്രമീകരണ', 'സെറ്റിംഗ്', 'सेटिंग', 'सेटिंग्स', 'settings-la', 'settingsla'];
+  const OPENW = ['open', 'show', 'go to', 'take me', 'turn on', 'திற', 'ஓபன்', 'காட்டு', 'போ', 'തുറക്ക', 'ഓപ്പൺ', 'കാണിക്ക', 'खोल', 'ओपन', 'दिखा', 'kholo', 'kaattu', 'thira', 'pannu', 'open pannu'];
+  /* [tab, id, words...] in English, Tamil, Tanglish, Malayalam, Hindi */
+  const SEC = [
+    ['general', 'language', 'language', 'languages', 'மொழி', 'லாங்குவேஜ்', 'லாங்வேஜ்', 'mozhi', 'ഭാഷ', 'ലാംഗ്വേജ്', 'भाषा', 'भाषा', 'bhasha'],
+    ['general', 'voice', 'voice', 'assistant', 'குரல்', 'வாய்ஸ்', 'வாய்ஸ்', 'kural', 'വോയ്സ്', 'ശബ്ദ സഹായി', 'आवाज', 'वॉइस'],
+    ['general', 'sound', 'sound', 'sounds', 'audio', 'ஒலி', 'சவுண்ட்', 'ஆடியோ', 'oli', 'സൗണ്ട്', 'ഓഡിയോ', 'ध्वनि', 'साउंड'],
+    ['general', 'pet', 'pet', 'robot', 'ரோபோ', 'ரோபோட்', 'பெட்', 'റോബോട്ട്', 'റോബോ', 'रोबोट', 'पेट'],
+    ['general', 'notif', 'notification', 'notifications', 'reminder', 'reminders', 'அறிவிப்பு', 'அறிவிப்புகள்', 'நோட்டிபிகேஷன்', 'நோட்டிஃபிகேஷன்', 'റിമൈൻഡർ', 'അറിയിപ്പ്', 'नोटिफिकेशन', 'सूचना', 'रिमाइंडर'],
+    ['general', 'safety', 'safety', 'security', 'privacy', 'lock', 'pin', 'பாதுகாப்பு', 'லாக்', 'பின்', 'സുരക്ഷ', 'ലോക്ക്', 'सुरक्षा', 'लॉक'],
+    ['general', 'profile', 'profile', 'my name', 'ப்ரொஃபைல்', 'புரொஃபைல்', 'பிரொபைல்', 'പ്രൊഫൈൽ', 'प्रोफाइल'],
+    ['general', 'features', 'features', 'feature', 'apps', 'ஃபீச்சர்', 'பீச்சர்', 'ஆப்ஸ்', 'ഫീച്ചർ', 'फीचर'],
+    ['general', 'priority', 'priority', 'priorities', 'முன்னுரிமை', 'ப்ரியாரிட்டி', 'പ്രിയോറിറ്റി', 'प्राथमिकता'],
+    ['general', 'prefs', 'preferences', 'preference', 'விருப்பம்', 'விருப்பங்கள்', 'ப்ரிபரன்ஸ்', 'प्राथमिकताएं', 'पसंद'],
+    ['general', 'about', 'about', 'whats new', 'what is new', 'version', 'பற்றி', 'വേർഷൻ', 'वर्शन'],
+    ['appearance', 'skin', 'skin', 'skins', 'colour', 'color', 'colors', 'நிறம்', 'ஸ்கின்', 'സ്കിൻ', 'നിറം', 'रंग', 'स्किन'],
+    ['appearance', 'theme', 'theme', 'themes', 'dark mode', 'light mode', 'தீம்', 'டார்க் மோடு', 'തീം', 'थीम'],
+    ['appearance', 'type', 'font', 'fonts', 'text size', 'typography', 'எழுத்து', 'ஃபாண்ட்', 'பாண்ட்', 'ഫോണ്ട്', 'फॉन्ट'],
+    ['appearance', 'bg', 'background', 'wallpaper', 'பின்னணி', 'வால்பேப்பர்', 'ബാക്ക്ഗ്രൗണ്ട്', 'बैकग्राउंड'],
+    ['appearance', 'glass', 'glass', 'blur', 'கிளாஸ்', 'ഗ്ലാസ്', 'ग्लास'],
+    ['appearance', 'anim', 'animation', 'animations', 'அனிமேஷன்', 'ആനിമേഷൻ', 'एनिमेशन'],
+    ['appearance', 'pointer', 'pointer', 'cursor', 'பாயிண்டர்', 'கர்சர்', 'പോയിന്റർ', 'कर्सर'],
+    ['appearance', 'menu', 'menu', 'bottom bar', 'navigation', 'மெனு', 'മെനു', 'मेनू'],
+    ['appearance', 'layout', 'layout', 'லேஅவுட்', 'ലേഔട്ട്', 'लेआउट'],
+    ['customize', '', 'customize', 'customise', 'customization', 'கஸ்டமைஸ்', 'கஸ்டமைஸ்', 'കസ്റ്റമൈസ്', 'कस्टमाइज']
+  ];
+  const TABNAME = { general: ['General', 'பொது'], appearance: ['Appearance', 'தோற்றம்'], customize: ['Customize', 'கஸ்டமைஸ்'] };
+  const NAME = { language: ['Language', 'மொழி', 'ഭാഷ'], voice: ['Voice', 'குரல்', 'വോയ്സ്'], sound: ['Sound', 'ஒலி', 'ശബ്ദം'], pet: ['Robot', 'ரோபோ', 'റോബോട്ട്'], notif: ['Notifications', 'அறிவிப்புகள்', 'അറിയിപ്പുകൾ'], safety: ['Safety', 'பாதுகாப்பு', 'സുരക്ഷ'], profile: ['Profile', 'ப்ரொஃபைல்', 'പ്രൊഫൈൽ'], features: ['Features', 'ஃபீச்சர்ஸ்', 'ഫീച്ചറുകൾ'], priority: ['Priority', 'முன்னுரிமை', 'പ്രാധാന്യം'], prefs: ['Preferences', 'விருப்பங்கள்', 'മുൻഗണനകൾ'], about: ['About', 'பற்றி', 'കുറിച്ച്'], skin: ['Skin', 'ஸ்கின்', 'സ്കിൻ'], theme: ['Theme', 'தீம்', 'തീം'], type: ['Font', 'எழுத்து', 'ഫോണ്ട്'], bg: ['Background', 'பின்னணி', 'ബാക്ക്ഗ്രൗണ്ട്'], glass: ['Glass', 'கிளாஸ்', 'ഗ്ലാസ്'], anim: ['Animations', 'அனிமேஷன்', 'ആനിമേഷൻ'], pointer: ['Pointer', 'பாயிண்டர்', 'പോയിന്റർ'], menu: ['Menu', 'மெனு', 'മെനു'], layout: ['Layout', 'லேஅவுட்', 'ലേഔട്ട്'], '': ['Customize', 'கஸ்டமைஸ்', 'കസ്റ്റമൈസ്'] };
+  function openSetSec(tab, id) {
+    if (SET.tab === 'appearance' && tab !== 'appearance') { try { revertTheme(); } catch (e) { } }
+    SET.keepAt = Date.now();
+    if (curRoute() === 'settings') { SET.tab = tab; SET.acc = id; SET.sopen = false; SET.q = ''; refresh(); setTimeout(() => { const el = document.getElementById('acc-' + id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 150); }
+    else { SET.tab = tab; SET.acc = id; SET.sopen = false; SET.q = ''; go('settings'); setTimeout(() => { const el = document.getElementById('acc-' + id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 400); }
+  }
+  /* which settings section was asked for (null if none). A section word alone only counts together with "settings" or while on Settings. */
+  function findSec(s) {
+    const pad = ' ' + s + ' ', hasSet = has(pad, SETW) || /settings?/.test(s), onSet = (() => { try { return curRoute() === 'settings'; } catch (e) { return false; } })();
+    if (!(hasSet || onSet)) return null;
+    let best = null, bl = 0;
+    SEC.forEach(r => { const ws = r.slice(2); ws.forEach(w => { if (pad.includes(w.length < 4 && /^[a-z]+$/.test(w) ? ' ' + w + ' ' : w) && w.length > bl) { bl = w.length; best = r; } }); });
+    return best;
+  }
+
+  const settingsHandler = function (s, raw) {
+    const r = findSec(s); if (!r) return false;
+    if (!(has(' ' + s + ' ', OPENW) || /open|show|go to|settings/.test(s) || has(s, SETW))) return false;
+    const i = brLi(), nm = (NAME[r[1]] || NAME[''])[i] || NAME[r[1]][0];
+    openSetSec(r[0], r[1]);
+    brSay([`Opening ${nm} settings.`, `${nm} settings திறக்கிறேன்.`, `${nm} ക്രമീകരണം തുറക്കുന്നു.`], 'happy', { ms: 1400 });
+    return true;
+  };
+
+  /* intents (score 9 via test) */
+  const T = (id, fn, run) => brAdd({ id, test: s => { try { return fn(s); } catch (e) { return false; } }, fn: run });
+  const FOUNDER = ['founder', 'ஃபவுண்டர்', 'பவுண்டர்', 'ஃபௌண்டர்', 'ஃபவுன்டர்', 'நிறுவனர்', 'ഫൗണ്ടർ', 'സ്ഥാപകൻ', 'संस्थापक', 'फाउंडर', 'फ़ाउंडर', 'creator of this', 'who made this', 'who created this', 'who built this', 'who developed this', 'who owns this app', 'இதை உருவாக்கியவர்', 'இத யார் உருவாக்கினது', 'ഇത് ആര് ഉണ്ടാക്കി', 'इसे किसने बनाया'];
+  const WHO = ['who', 'name', 'whose', 'யார்', 'யாரு', 'பேர்', 'பெயர்', 'yaaru', 'yaar', 'aaru', 'ആര്', 'ആരാണ്', 'പേര്', 'कौन', 'नाम', 'kaun'];
+  T('founderWho', s => { const p = ' ' + s + ' '; if (/ (open|go to|show) /.test(p) && has(p, ['dashboard', 'page', 'டாஷ்போர்டு', 'பேஜ்'])) return false; if (has(p, ['திற', 'ஓபன்']) && has(p, ['dashboard', 'டாஷ்போர்டு', 'டேஷ்போர்டு'])) return false; return has(p, FOUNDER) && has(p, WHO.concat(['made', 'created', 'built', 'உருவாக்கிய', 'ഉണ്ടാക്കി', 'बनाया'])); },
+    () => { const n = 'Sudev'; brSay([`The founder of Life OS is ${n}.`, `Life OS-ஓட founder ${n}.`, `Life OS-ന്റെ founder ${n} ആണ്.`], 'happy', { fx: ['star', 2], sfx: 'pleased' }); });
+  T('founderOpen', s => { const p = ' ' + s + ' '; return has(p, FOUNDER.slice(0, 11)) && (has(p, OPENW) || has(p, ['dashboard', 'page', 'profile', 'டாஷ்போர்டு', 'பேஜ்'])) && !has(p, WHO); },
+    () => { brSay(['Opening the founder page.', 'Founder page திறக்கிறேன்.', 'Founder പേജ് തുറക്കുന്നു.'], 'happy', { ms: 1400 }); try { go('founder'); } catch (e) { } });
+  /* pet play: catch me / follow me / stay there */
+  const petPrep = () => { if (!petOn()) { try { CHG.petOn(true); } catch (e) { vaSet({ pet: true }); } } };
+  const CATCH = ['catch me', 'catch me if you can', 'try to catch me', 'run and catch', 'கேட்ச் மீ', 'என்னை பிடி', 'என்ன பிடி', 'ennai pidi', 'enna pidi', 'ketch me', 'എന്നെ പിടിക്ക', 'എന്നെ പിടി', 'കാച്ച് മി', 'मुझे पकड़', 'मुझे पकड', 'कैच मी'];
+  const FOLLOW = ['follow me', 'come with me', 'follow me robot', 'ஃபாலோ மீ', 'பாலோ மீ', 'என் பின்னாடி வா', 'என்ன ஃபாலோ', 'என்னை ஃபாலோ', 'ennai follow', 'enna follow', 'ഫോളോ മി', 'എന്നെ പിന്തുടര', 'എന്റെ പിന്നാലെ വാ', 'मेरे पीछे', 'फॉलो मी', 'फ़ॉलो मी'];
+  const STAY = ['stay there', 'stay here', 'stay put', 'stay right there', 'stop following', 'dont follow', 'do not follow', 'stay robot', 'ஸ்டே தேர்', 'ஸ்டே ஹியர்', 'அங்கேயே இரு', 'இங்கேயே இரு', 'அங்கயே இரு', 'இங்கயே இரு', 'பின்தொடராதே', 'ஃபாலோ பண்ணாத', 'ஃபாலோ பண்ணாதே', 'സ്റ്റേ തേർ', 'അവിടെ നിൽക്ക', 'ഇവിടെ നിൽക്ക', 'वहीं रुको', 'यहीं रुको', 'स्टे देयर'];
+  const isStay = s => { const p = ' ' + s + ' '; return has(p, STAY) || /^ stay $/.test(p); };
+  T('petCatch', s => has(' ' + s + ' ', CATCH) && !/ play | game /.test(' ' + s + ' '), () => {
+    petPrep(); ACT.petPlay({ v: 'run' }); brSay(['Okay! Catch me if you can!', 'சரி! முடிஞ்சா என்ன பிடி!', 'ശരി! പറ്റുമെങ്കിൽ എന്നെ പിടിക്ക്!'], 'playful', { ms: 1800, sfx: 'giggle' }); });
+  T('petFollow', s => { const p = ' ' + s + ' '; return has(p, FOLLOW) && !isStay(s); }, () => {
+    petPrep(); ACT.petPlay({ v: 'follow' }); brSay(['Okay! I will follow you.', 'சரி! உன் பின்னாடியே வரேன்.', 'ശരി! ഞാൻ പിന്നാലെ വരാം.'], 'happy', { ms: 1600, sfx: 'giggle' }); });
+  T('petStay', isStay, () => {
+    try { ACT.petPlay({ v: 'stay' }); } catch (e) { vaSet({ petPlay: 'stay' }); } brSay(['Okay, I will stay here.', 'சரி, இங்கேயே இருக்கேன்.', 'ശരി, ഞാൻ ഇവിടെ നിൽക്കാം.'], 'normal', { ms: 1400 }); });
+  T('setSection', s => { const r = findSec(s); return !!r && (has(' ' + s + ' ', OPENW) || /open|show|settings/.test(s) || has(s, SETW)); }, (s, raw) => { settingsHandler(s, raw); });
+
+  /* questions about the page you are on: used only when nothing else understood the question */
+  const QW = ['what', 'how', 'which', 'any', 'tell', 'show', 'status', 'summary', 'analy', 'check', 'is there', 'are there', 'do i', 'have i', 'என்ன', 'எவ்வளவு', 'எத்தனை', 'இருக்கா', 'ஏதாவது', 'சொல்லு', 'காட்டு', 'enna', 'evlo', 'evvalavu', 'ethana', 'irukka', 'sollu', 'എന്ത്', 'എത്ര', 'ഉണ്ടോ', 'പറയൂ', 'क्या', 'कितना', 'कितने', 'बताओ', 'बताइए', 'कैसा'];
+  const _cmd = vaCommand;
+  vaCommand = function (text, L, strict) {
+    const r = _cmd.apply(this, arguments); if (r || strict) return r;
+    try {
+      const s = String(text || '').toLowerCase(); if (!(/\?\s*$/.test(s.trim()) || has(s, QW))) return r;
+      const cur = curRoute(), i = VLI[L || vaCfg().lang] || 0; if (!cur || cur === 'founder') return r;
+      let cl = []; const sub = (typeof vaSub === 'function' && vaSub(cur)) || '';
+      try { const x = sub && typeof vaSubX === 'function' ? vaSubX(cur, sub, i) : null; if (x && x.cl) cl = x.cl; } catch (e) { }
+      if (!cl.length && VCL[cur]) { try { cl = VCL[cur](i) || []; } catch (e) { } }
+      cl = cl.filter(Boolean).slice(0, 3); if (!cl.length) return r;
+      const nm = VNAMES[cur] || vaTabName(cur);
+      return { ctx: { mod: cur, sub: sub || '' }, say: [`On ${nm}: ` + cl.join(' '), `${nm} பக்கத்துல: ` + cl.join(' '), `${nm}: ` + cl.join(' ')] };
+    } catch (e) { return r; }
+  };
 })();
 
 /* 47-robot-play.js */
