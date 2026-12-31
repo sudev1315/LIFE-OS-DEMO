@@ -2442,18 +2442,37 @@ body.is-demo #toasts{top:48px!important;bottom:auto!important}
 .dm-strip b{color:var(--accent)}.dm-strip button{border:0;border-radius:999px;padding:7px 16px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer}
 body.is-demo .fab{font-weight:800}
 .hl-c svg.chart{max-width:560px;display:block;margin-inline:auto}.hl-c .donut-c{width:110px;height:110px}
+/* quick links */
+.ql-form{display:grid;grid-template-columns:2fr 1fr auto;gap:8px;align-items:center}
+@media(max-width:640px){.ql-form{grid-template-columns:1fr}}
+.ql-list{display:grid;gap:8px;margin-top:6px}
+.ql-row{display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:4px 6px 4px 4px}
+.ql-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;color:inherit;text-decoration:none}
+.ql-main:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ql-ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.ql-t{flex:1;min-width:0;display:flex;flex-direction:column}.ql-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ql-t small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ql-main>svg{color:var(--muted);flex:none}
+.ql-empty{text-align:center;color:var(--muted);padding:26px 16px}
+.lay-row .gapb{position:relative}.lay-row .gapb i{position:absolute;right:2px;bottom:2px;font-style:normal;font-size:.6rem;font-weight:800;color:var(--accent)}.lay-row .gapb.g0 i{display:none}
+.lay-row{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.lay-row .btn-ic{width:38px;height:38px}
+.lay-row.dim{pointer-events:auto}.lay-row.dim .grip,.lay-row.dim .rmain{pointer-events:none}
+.no-row{flex-wrap:nowrap;gap:4px;padding:5px 8px;min-height:0}.no-row .rmain b{font-size:.92rem}.no-row .rmain small{font-size:.72rem}
+.no-row .btn.sm{width:32px;height:32px;min-width:0;padding:0;display:inline-grid;place-items:center;font-size:.8rem;border-radius:10px;flex:none}
+.no-row.no-hid{opacity:.6}.no-row.no-hid .btn{pointer-events:auto}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 00-demo-flag.js */
 /* Demo flavour switch: `node build.mjs --demo` rewrites this to true (dist-demo/). The normal app is always false. */
 const IS_DEMO = true;
 let DEMO_OPEN = true;   /* demo build: true while the demo data is being loaded, so those writes are allowed */
+const DEMO_TICK = new Set(['habitLogs', 'medLogs', 'careRoutines', 'careLogs', 'tombstones']);   /* demo build: ticking these is allowed (kept in memory only) */
 
 /* 01-core.js */
 /* ============================================================
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.48.2', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.49.5', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2551,7 +2570,7 @@ const DB = {
   async put(store, rec, { touch = true } = {}) {
     rec = { ...rec }; const now = Date.now();
     if (!rec.id) rec.id = uid();
-    if (IS_DEMO && !DEMO_OPEN && store !== 'settings') { demoLock(); return rec; }
+    if (IS_DEMO && !DEMO_OPEN && store !== 'settings' && !DEMO_TICK.has(store)) { demoLock(); return rec; }
     if (!rec.createdAt) rec.createdAt = now;
     if (touch || !rec.updatedAt) rec.updatedAt = now;
     await this._w(store, 'put', rec);
@@ -2560,7 +2579,7 @@ const DB = {
     return rec;
   },
   async del(store, id) {
-    if (IS_DEMO && !DEMO_OPEN) { demoLock(); return; }
+    if (IS_DEMO && !DEMO_OPEN && !DEMO_TICK.has(store)) { demoLock(); return; }
     await this._w(store, 'delete', id);
     this.m[store].delete(id); delete this._arr[store];
     if (store !== 'tombstones') await this.put('tombstones', { id: store + ':' + id, store, rid: id, deletedAt: Date.now() });
@@ -2586,7 +2605,7 @@ const DEFAULT_S = {
   music: { on: true, vol: 0.05, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
   hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: true, lang: 'en', style: 'f', v2: 1, v3: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 10 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
-  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
+  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, qlinks: [], qlcats: [], use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
 function mergeSettings(base, stored) {
@@ -5059,6 +5078,13 @@ wn_v1471|Robot moves smoothly (speed limit, smooth nest trips) and opacity is 10
 wn_v1480|Demo/trial build option for sharing (nothing saved, locked modules, full version prompt)|பகிர்வதற்கான Demo/Trial build (எதுவும் save ஆகாது, லாக் modules, முழு வெர்ஷன் அழைப்பு)|||
 wn_v1481|Demo build: no add buttons, Buy on every page, QR code|Demo build: add buttons இல்லை, எல்லா page-லயும் Buy, QR code|||
 wn_v1482|Health tab is cleaner (smaller charts); demo build: everything unlocked, plus buttons ask to buy|Health tab சுத்தமா (சிறிய charts); demo build: எல்லாம் unlock, plus button தொட்டா வாங்க சொல்லும்|||
+wn_v1483|Demo build: workout ticks, backup and uploads are locked|Demo build: workout tick, backup, upload லாக்|||
+wn_v1490|Notes: new Quick links tab - paste a link, tap to open, search|Notes: புதிய Quick links tab - link paste பண்ணி, தொட்டா திறக்கும், search|||
+wn_v1491|Settings: Customize is now a 3rd tab; long-press to drag home sections; spacing option; Quick link categories|Settings: Customize இப்போ 3வது tab; home sections-ஐ long-press செய்து இழுக்கலாம்; இடைவெளி option; Quick link categories|||
+wn_v1492|Settings fixes: hidden sections can be shown again, page stays in place when you tap, Settings opens on General, smaller menu-order rows|Settings fixes: hide செய்ததை மீண்டும் காட்டலாம், தொட்ட இடத்திலேயே page இருக்கும், Settings General-ல் திறக்கும், menu order rows சிறியது|||
+wn_v1493|Settings always opens on the General tab|Settings எப்போதும் General tab-ல் திறக்கும்|||
+wn_v1494|Home top gear button now opens Settings on the General tab|Home மேல் gear button இப்போ Settings-ஐ General tab-ல் திறக்கும்|||
+wn_v1495|Voice assistant announces each tab only once until the app is reopened|Voice assistant ஒவ்வொரு tab-ஐயும் app மீண்டும் திறக்கும் வரை ஒரு முறை மட்டுமே சொல்லும்|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -9216,7 +9242,7 @@ function notesList() {
   ${list.length ? h`<div class="grid notes">${list.slice(0, NS.lim || 120).map(n => { const c = DB.get('categories', n.categoryId); return h`<button class="card note ${n.pinned ? 'pinned' : ''}" data-act="nOpen" data-id="${n.id}"><div class="ch"><h3>${n.title || t('untitled')}</h3>${n.pinned ? ic('pin', 16) : ''}</div><p>${plain(n.body).slice(0, 170)}</p><div class="row between small muted"><span>${c ? catName(c) : t('uncategorized')}</span><span>${fmtDate(ymd(new Date(n.updatedAt)), { day: 'numeric', month: 'short', year: 'numeric' })}</span></div></button>`; })}</div>${list.length > (NS.lim || 120) ? h`<div class="mf center"><button class="btn" data-act="nMore">${vt('Show more', 'மேலும் காட்டு')} (${list.length - (NS.lim || 120)})</button></div>` : ''}` : empty('notes', t('empty_notes_t'), t('empty_notes_s'), btn('nNew', t('new_note'), 'primary', {}, 'plus'))}`;
 }
 VIEWS.notes = {
-  render() { return NS.edit ? noteEditor() : h`${pageHead(t('nav_notes'), btn('nNew', t('new_note'), 'primary', {}, 'plus'))}${notesList()}`; },
+  render() { return NS.edit ? noteEditor() : NS.tab === 'links' ? h`${pageHead(t('nav_notes'))}${qlTabs()}${qlList()}` : h`${pageHead(t('nav_notes'), btn('nNew', t('new_note'), 'primary', {}, 'plus'))}${qlTabs()}${notesList()}`; },
 };
 ACT.nMore = () => { NS.lim = (NS.lim || 120) + 200; refresh(); };
 ACT.nNew = () => { NS.edit = 'new'; NS.dirty = false; refresh(); window.scrollTo(0, 0); setTimeout(() => $('#n-title')?.focus(), 50); };
@@ -9234,6 +9260,40 @@ ACT.nSave = async () => {
   NS.edit = null; NS.dirty = false; toast(t('saved')); refresh();
 };
 ACT.nDel = async d => { if (await confirmDialog({ title: t('delete_q'), msg: t('delete_msg'), ok: t('delete') })) { await DB.del('notes', d.id); NS.edit = null; NS.dirty = false; toast(t('deleted')); refresh(); } };
+
+/* ---------- Quick links (saved in settings so they travel with the JSON backup) ---------- */
+const qlTabs = () => h`<div class="tabs" role="tablist"><button class="tab ${NS.tab !== 'links' ? 'on' : ''}" data-act="qlTab" data-v="notes">${ic('notes', 16)} ${vt('Notes', 'Notes')}</button><button class="tab ${NS.tab === 'links' ? 'on' : ''}" data-act="qlTab" data-v="links">${ic('globe', 16)} ${vt('Quick links', 'Quick links')} <small>${(S.qlinks || []).length}</small></button></div>`;
+const qlHost = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+function qlList() {
+  const q = (NS.lq || '').toLowerCase().trim(), all = S.qlinks || [];
+  const cats = S.qlcats || [], cur = cats.some(c => c.id === NS.lc) ? NS.lc : '';
+  const list = all.filter(x => (!cur || x.cat === cur) && (!q || x.title.toLowerCase().includes(q) || x.url.toLowerCase().includes(q)));
+  return h`<section class="card ql-add"><div class="ql-form"><input class="inp" id="ql-url" type="url" inputmode="url" placeholder="${vt('Paste a link here', 'Link-ஐ இங்கே paste பண்ணுங்க')}" aria-label="URL" autocomplete="off"><input class="inp" id="ql-title" placeholder="${vt('Title (optional)', 'Title (optional)')}" maxlength="60" aria-label="${vt('Title', 'Title')}">${cats.length ? h`<select class="inp" id="ql-cat" aria-label="${t('category')}"><option value="">${vt('No category', 'Category இல்லை')}</option>${cats.map(c => h`<option value="${c.id}" ${cur === c.id ? 'selected' : ''}>${c.name}</option>`)}</select>` : ''}<button class="btn primary" data-act="qlAdd">${ic('plus', 16)} ${vt('Save', 'Save')}</button></div></section>
+  <div class="chips"><button class="chip ${!cur ? 'on' : ''}" data-act="qlCat" data-v="">${t('all')}</button>${cats.map(c => h`<button class="chip ${cur === c.id ? 'on' : ''}" data-act="qlCat" data-v="${c.id}">${c.name} <small>${all.filter(x => x.cat === c.id).length}</small></button>`)}<button class="chip" data-act="qlCats">${ic('plus', 13)} ${vt('Category', 'Category')}</button></div>
+  <div class="filters"><label class="search">${ic('search', 16)}<input id="fq" data-input="qlQ" value="${NS.lq || ''}" placeholder="${vt('Search links', 'Links தேடு')}" aria-label="${t('search')}"></label></div>
+  ${list.length ? h`<div class="ql-list">${list.map(x => h`<div class="ql-row"><a class="ql-main" href="${x.url}" target="_blank" rel="noopener noreferrer"><span class="ql-ico">${(qlHost(x.url)[0] || '?').toUpperCase()}</span><span class="ql-t"><b>${x.title}</b><small>${qlHost(x.url)}</small></span>${ic('right', 16)}</a><button class="btn sm ghost" data-act="qlCopy" data-id="${x.id}" aria-label="${vt('Copy', 'Copy')}">${ic('copy', 15)}</button><button class="btn sm ghost" data-act="qlDel" data-id="${x.id}" aria-label="${t('delete')}">${ic('trash', 15)}</button></div>`)}</div>` : h`<div class="card empty ql-empty">${all.length ? vt('No links match your search.', 'தேடலுக்கு link எதுவும் இல்லை.') : vt('No links yet. Paste one above and save — then just tap it to open.', 'இன்னும் links இல்லை. மேலே paste பண்ணி save பண்ணுங்க — அப்புறம் தொட்டாலே திறக்கும்.')}</div>`}`;
+}
+ACT.qlTab = d => { NS.tab = d.v; refresh(); };
+INP.qlQ = v => { NS.lq = v; refresh(); };
+ACT.qlAdd = async () => {
+  let u = ($('#ql-url').value || '').trim(), ti = ($('#ql-title').value || '').trim(); if (!u) { toast(vt('Paste a link first', 'முதலில் link paste பண்ணுங்க'), 'warn'); return; }
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
+  let url; try { url = new URL(u); if (!/^https?:$/.test(url.protocol) || !url.hostname.includes('.')) throw 0; } catch (e) { toast(vt('That does not look like a valid link', 'இது சரியான link மாதிரி தெரியலை'), 'warn'); return; }
+  const list = S.qlinks || []; if (list.some(x => x.url === url.href)) { toast(vt('Already saved', 'ஏற்கனவே save ஆயிருக்கு')); return; }
+  await saveS({ qlinks: [{ id: uid(), url: url.href, title: ti || qlHost(url.href), cat: ($('#ql-cat') || {}).value || '', at: Date.now() }, ...list] }); refresh(); toast(vt('Link saved', 'Link save ஆச்சு'));
+};
+ACT.qlCopy = async d => { const x = (S.qlinks || []).find(k => k.id === d.id); if (x) { await copyText(x.url); toast(vt('Copied', 'Copy ஆச்சு')); } };
+ACT.qlDel = async d => { if (!(await confirmDialog({ title: vt('Delete this link?', 'இந்த link-ஐ நீக்கணுமா?'), msg: '', ok: t('delete'), danger: true }))) return; await saveS({ qlinks: (S.qlinks || []).filter(k => k.id !== d.id) }); refresh(); };
+
+ACT.qlCat = d => { NS.lc = d.v; refresh(); };
+function qlCatModal() {
+  const cats = S.qlcats || [];
+  openModal(vt('Link categories', 'Link categories'), h`<div class="ql-cm"><div class="row"><input class="inp" id="ql-cn" maxlength="24" placeholder="${vt('New category, e.g. Study', 'புதிய category, உ.தா. Study')}" style="flex:1"><button class="btn primary" data-act="qlCatSave">${vt('Save', 'Save')}</button></div>
+  ${cats.length ? h`<div class="list compact" style="margin-top:10px">${cats.map(c => h`<div class="row-item static"><span class="rmain"><b>${c.name}</b></span><button class="btn-ic" data-act="qlCatDel" data-id="${c.id}" aria-label="${t('delete')}">${ic('trash', 18)}</button></div>`)}</div>` : ''}</div>`);
+}
+ACT.qlCats = () => qlCatModal();
+ACT.qlCatSave = async () => { const n = ($('#ql-cn').value || '').trim(); if (!n) return; const cats = S.qlcats || []; if (cats.some(c => c.name.toLowerCase() === n.toLowerCase())) { toast(vt('Already exists', 'ஏற்கனவே இருக்கு')); return; } const c = { id: uid(), name: n }; await saveS({ qlcats: [...cats, c] }); NS.lc = c.id; closeModal(); refresh(); };
+ACT.qlCatDel = async d => { await saveS({ qlcats: (S.qlcats || []).filter(c => c.id !== d.id), qlinks: (S.qlinks || []).map(x => x.cat === d.id ? { ...x, cat: '' } : x) }); if (NS.lc === d.id) NS.lc = ''; qlCatModal(); refresh(); };
 
 /* 17-studio.js */
 /* ================= CREATOR STUDIO: audience analytics, dashboard, toolkit + all-dashboards hub ================= */
@@ -10461,11 +10521,11 @@ VIEWS.home = {
     };
     const hid = dashHidden(), full = homeFull(), order = dashOrder().filter(k => !hid.has(k) && !(typeof featHidDash === 'function' && featHidDash(k)) && (full || HOME_SIMPLE.includes(k)));
     return h`
-    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('customize')}</button><div class="hero-act"><button class="ab" data-act="searchOpen" aria-label="${t('search_all')}" title="${t('search_all')} (Ctrl K)">${ic('search', 20)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>${coinChip()}<span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
+    <div class="hero"><div class="hero-l"><button class="ab menu-btn" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>${S.avatar ? h`<img class="avatar" src="${S.avatar}" alt="">` : ''}<div><h1>${t(greetKey())}${S.name ? ', ' + S.name : ''}</h1><p class="muted">${fmtDateLong(td)}</p></div></div><div class="row">${seg([['day', t('daily')], ['week', t('weekly')], ['month', t('monthly')]], p, 'dsP')}<button class="btn" data-act="dashEdit">${ic('settings', 15)} ${t('nav_settings')}</button><div class="hero-act"><button class="ab" data-act="searchOpen" aria-label="${t('search_all')}" title="${t('search_all')} (Ctrl K)">${ic('search', 20)}</button><button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 20)}</button>${coinChip()}<span id="bellslot2">${raw(bellHtml())}</span><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}" title="${t('founder_profile')}">${S.avatar ? h`<img class="avatar sm" src="${S.avatar}" alt="">` : ic('user', 20)}</button></div></div></div>
     ${!DB.ok ? h`<div class="notice bad">${ic('alert', 18)} <span>${t('storage_unavailable')}</span></div>` : ''}
     ${empty0 ? h`<section class="card welcome"><div class="eico">${ic('sparkle', 30)}</div><h3>${t('welcome_t')}</h3><p>${t('welcome_s')}</p><div class="row center"><button class="btn primary" data-act="addExpense">${ic('plus', 16)} ${t('add_expense')}</button><button class="btn" data-act="hbNew">${ic('plus', 16)} ${t('add_habit')}</button><button class="btn" data-act="go" data-r="settings">${t('nav_settings')}</button></div></section>` : ''}
     ${missedStrip()}
-    ${order.length ? h`<div class="grid dash">${UI2() ? premiumHome(slots) : ''}${order.map(k => SEC[k]())}</div>` : empty('settings', t('all_hidden_t'), t('all_hidden_s'), btn('dashEdit', t('customize'), 'primary'))}
+    ${order.length ? h`<div class="grid dash">${UI2() ? premiumHome(slots) : ''}${order.map(k => h`${SEC[k]()}${gapOf(k) ? h`<div class="dash-gap" style="grid-column:1/-1;height:${gapOf(k) === 1 ? 20 : 48}px" aria-hidden="true"></div>` : ''}`)}</div>` : empty('settings', t('all_hidden_t'), t('all_hidden_s'), btn('dashEdit', t('customize'), 'primary'))}
     <div class="row center"><button class="btn" data-act="homeMode">${ic(full ? 'up' : 'down', 15)} ${t(full ? 'home_show_less' : 'home_show_all')}</button></div>`;
   },
 };
@@ -10479,17 +10539,30 @@ function premiumHome(slots) {
   <div class="wk-strip">${days.map(d => h`<button class="wk-d ${d === td ? 'on' : ''}" data-act="go" data-r="habits" aria-label="${fmtDate(d)}"><small>${fmtDate(d, { weekday: 'short' })}</small><b>${+d.slice(8)}</b><i class="${dot(d)}"></i></button>`)}</div></section>
   <section class="card"><div class="ch"><h3>${ic('target', 18)} ${t('pr_title')}</h3></div><div class="pr-rings">${rg(day.pct, t('today'), 'var(--accent)')}${rg(wk.pct, t('weekly'), 'var(--ok)')}${slots.length ? rg(Math.round(taken / slots.length * 100), t('medicines'), 'var(--info)') : ''}</div></section></div>`;
 }
+const gapOf = k => ((S.dash && S.dash.gap) || {})[k] || 0;
+ACT.dashGap = d => { const g = { ...((S.dash && S.dash.gap) || {}) }; g[d.k] = ((g[d.k] || 0) + 1) % 3; return redrawDash({ order: dashOrder(), hidden: [...dashHidden()], gap: g }); };
 function layoutHtml() {
   const hid = dashHidden(), o = dashOrder();
-  return h`<p class="muted">${t('layout_help')}</p><div class="list lay" id="laylist">${o.map((k, i) => h`<div class="row-item static lay-row ${hid.has(k) ? 'dim' : ''}" data-k="${k}"><span class="grip" aria-hidden="true">${ic('grip', 20)}</span><span class="rmain"><b>${i + 1}. ${t(DASH_LABEL[k])}</b></span><button class="btn-ic" data-act="dashMove" data-k="${k}" data-v="-1" ${i === 0 ? 'disabled' : ''} aria-label="${t('move_up')}">${ic('up', 20)}</button><button class="btn-ic" data-act="dashMove" data-k="${k}" data-v="1" ${i === o.length - 1 ? 'disabled' : ''} aria-label="${t('move_down')}">${ic('down', 20)}</button><button class="btn-ic eye" data-act="dashHide" data-k="${k}" aria-pressed="${String(!!(!hid.has(k)))}" aria-label="${hid.has(k) ? t('hidden') : t('shown')}">${ic(hid.has(k) ? 'eyeoff' : 'eye', 20)}</button></div>`)}</div><button class="btn block" data-act="dashReset">${t('reset_layout')}</button>`;
+  return h`<p class="muted">${t('layout_help')} ${vt('Long-press a row to drag it anywhere. The slider button adds space after a section.', 'ஒரு row-ஐ நீண்ட நேரம் அழுத்தி எங்கு வேண்டுமானாலும் இழுக்கலாம். Slider button section-க்கு பிறகு இடைவெளி சேர்க்கும்.')}</p><div class="list lay" id="laylist">${o.map((k, i) => h`<div class="row-item static lay-row ${hid.has(k) ? 'dim' : ''}" data-k="${k}"><span class="grip" aria-hidden="true">${ic('grip', 20)}</span><span class="rmain"><b>${i + 1}. ${t(DASH_LABEL[k])}</b></span><button class="btn-ic" data-act="dashMove" data-k="${k}" data-v="-1" ${i === 0 ? 'disabled' : ''} aria-label="${t('move_up')}">${ic('up', 20)}</button><button class="btn-ic" data-act="dashMove" data-k="${k}" data-v="1" ${i === o.length - 1 ? 'disabled' : ''} aria-label="${t('move_down')}">${ic('down', 20)}</button><button class="btn-ic gapb g${gapOf(k)}" data-act="dashGap" data-k="${k}" aria-label="${vt('Space after this section', 'இந்த section-க்கு பிறகு இடைவெளி')}" title="${vt('Space', 'இடைவெளி')}">${ic('sliders', 18)}<i>${['', 'M', 'L'][gapOf(k)]}</i></button><button class="btn-ic eye" data-act="dashHide" data-k="${k}" aria-pressed="${String(!!(!hid.has(k)))}" aria-label="${hid.has(k) ? t('hidden') : t('shown')}">${ic(hid.has(k) ? 'eyeoff' : 'eye', 20)}</button></div>`)}</div><button class="btn block" data-act="dashReset">${t('reset_layout')}</button>`;
 }
 function initLayoutDrag() {
   const L = $('#laylist'); if (!L) return;
-  L.querySelectorAll('.grip').forEach(g => g.addEventListener('pointerdown', e => {
-    e.preventDefault(); const row = g.closest('.lay-row'); row.classList.add('drag'); 
+  const start = (row, e) => {
+    row.classList.add('drag'); if (navigator.vibrate) try { navigator.vibrate(15); } catch (x) { }
     const mv = ev => { const el = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.lay-row'); if (el && el !== row && L.contains(el)) { const r = el.getBoundingClientRect(); L.insertBefore(row, ev.clientY < r.top + r.height / 2 ? el : el.nextSibling); } };
-    const up = async () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); row.classList.remove('drag'); await redrawDash({ order: [...L.querySelectorAll('.lay-row')].map(r => r.dataset.k), hidden: [...dashHidden()] }); };
-    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
+    const tm = ev => ev.preventDefault();
+    const up = async () => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); document.removeEventListener('pointercancel', up); document.removeEventListener('touchmove', tm); row.classList.remove('drag'); await redrawDash({ order: [...L.querySelectorAll('.lay-row')].map(r => r.dataset.k), hidden: [...dashHidden()] }); };
+    document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up); document.addEventListener('touchmove', tm, { passive: false });
+  };
+  L.querySelectorAll('.grip').forEach(g => g.addEventListener('pointerdown', e => { e.preventDefault(); start(g.closest('.lay-row'), e); }));
+  /* long-press anywhere on a row (except its buttons) also picks it up */
+  L.querySelectorAll('.lay-row').forEach(row => row.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,.grip')) return; const x0 = e.clientX, y0 = e.clientY; let done = false;
+    const tm = setTimeout(() => { done = true; clean(); start(row, e); }, 380);
+    const cancel = ev => { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) > 8) { clearTimeout(tm); clean(); } };
+    const clean = () => { document.removeEventListener('pointermove', cancel); document.removeEventListener('pointerup', stop); document.removeEventListener('pointercancel', stop); };
+    const stop = () => { if (!done) clearTimeout(tm); clean(); };
+    document.addEventListener('pointermove', cancel); document.addEventListener('pointerup', stop); document.addEventListener('pointercancel', stop);
   }));
 }
 /* ----- tab order for every section that has more than two tabs ----- */
@@ -10502,7 +10575,7 @@ const TAB_SETS = () => ({
   stTab: { title: 'nav_studies', icon: 'book', items: [['overview', 'overview'], ['timer', 'st_timer'], ['subjects', 'st_subjects'], ['notes', 'nav_notes']] },
   psTab: { title: 'nav_purchases', icon: 'cart', items: [['all', 'all'], ['waiting', 'waiting_items'], ['ready', 'ready_review'], ['decided', 'decided'], ['owned', 'ow_tab'], ['insights', 'insights']] },
   crTab: { title: 'nav_creator', icon: 'video', items: [['dashboard', 'dashboard'], ['audience', 'audience'], ['pipeline', 'videos'], ['ideas', 'ideas'], ['calendar', 'calendar'], ['summary', 'summary'], ['deals', 'deals'], ['library', 'library'], ['toolkit', 'toolkit']] },
-  setTab: { title: 'nav_settings', icon: 'settings', items: [['general', 'general'], ['appearance', 'appearance']] },
+  setTab: { title: 'nav_settings', icon: 'settings', items: [['general', 'general'], ['appearance', 'appearance'], ['customize', 'customize']] },
 });
 const tabOrderOf = (act, set) => { const o = (S.tabOrder && S.tabOrder[act]) || [], keys = set.items.map(x => x[0]); const r = o.filter(k => keys.includes(k)); keys.forEach(k => { if (!r.includes(k)) r.push(k); }); return r; };
 function tabOrderHtml() {
@@ -10516,11 +10589,11 @@ ACT.tabMove = async d => {
 };
 ACT.tabResetAll = async () => { S.tabOrder = {}; await saveS({}); refresh(); };
 VIEWS.layout = { render() { return h`${pageHead(t('customize_dashboard'))}<section class="card">${layoutHtml()}</section>${priorityCard()}${navOrderCard()}${navBarCard()}<section class="card">${tabOrderHtml()}</section>`; }, after: initLayoutDrag };
-const redrawDash = async dash => { S.dash = dash; await saveS({}); refresh(); };
-ACT.dashEdit = () => go('layout');
+const redrawDash = async dash => { S.dash = { gap: (S.dash && S.dash.gap) || {}, ...dash }; await saveS({}); refresh(); };
+ACT.dashEdit = () => { SET.tab = 'general'; SET.acc = ''; go('settings'); };
 ACT.dashMove = d => { const o = dashOrder(), i = o.indexOf(d.k), j = i + +d.v; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; return redrawDash({ order: o, hidden: [...dashHidden()] }); };
 ACT.dashHide = d => { const hs = dashHidden(); hs.has(d.k) ? hs.delete(d.k) : hs.add(d.k); return redrawDash({ order: dashOrder(), hidden: [...hs] }); };
-ACT.dashReset = () => redrawDash({ order: [], hidden: [] });
+ACT.dashReset = () => redrawDash({ order: [], hidden: [], gap: {} });
 ACT.dashDose = async d => { await toggleDose(d.m, d.d, d.tm); refresh(); };
 
 /* 20b-focus.js */
@@ -10588,8 +10661,8 @@ ACT.navTop = async d => { const l = navOrderList().filter(k => k !== d.k); l.uns
 function navOrderCard() {
   const l = navOrderList();
   return h`<section class="card"><div class="ch"><h3>${ic('dash', 18)} ${t('no_title')}</h3><button class="btn sm" data-act="navOrderReset">${t('reset')}</button></div><p class="muted small">${t('no_help2')}</p>
-  <div class="list compact">${l.map((k, i) => { const hid = navHid(k), st = k === 'settings'; return h`<div class="row-item static ${hid ? 'no-hid' : ''}"><span class="rmain"><b>${navIc(k, NAV_ICON(k), 15)} ${t('nav_' + k)}</b>${hid ? h`<small>${t('no_hidden')}</small>` : ''}</span>
-    <button class="btn sm" data-act="navHide" data-k="${k}" ${st ? 'disabled' : ''} aria-pressed="${String(!hid)}" aria-label="${hid ? t('no_show') : t('no_hide')}">${ic(hid ? 'eyeoff' : 'eye', 15)} ${hid ? t('no_show') : t('no_hide')}</button>
+  <div class="list compact">${l.map((k, i) => { const hid = navHid(k), st = k === 'settings'; return h`<div class="row-item static no-row ${hid ? 'no-hid' : ''}"><span class="rmain"><b>${navIc(k, NAV_ICON(k), 15)} ${t('nav_' + k)}</b>${hid ? h`<small>${t('no_hidden')}</small>` : ''}</span>
+    <button class="btn sm" data-act="navHide" data-k="${k}" ${st ? 'disabled' : ''} aria-pressed="${String(!hid)}" aria-label="${hid ? t('no_show') : t('no_hide')}">${ic(hid ? 'eyeoff' : 'eye', 16)}</button>
     <button class="btn sm" data-act="navRename" data-k="${k}" aria-label="${t('rename')}">${ic('edit', 14)}</button><button class="btn sm" data-act="navTop" data-k="${k}" ${i === 0 ? 'disabled' : ''} aria-label="top">⤒</button><button class="btn sm" data-act="navMove" data-k="${k}" data-n="-1" ${i === 0 ? 'disabled' : ''} aria-label="up">▲</button><button class="btn sm" data-act="navMove" data-k="${k}" data-n="1" ${i === l.length - 1 ? 'disabled' : ''} aria-label="down">▼</button></div>`; })}</div></section>`;
 }
 
@@ -10799,14 +10872,16 @@ function setStorageBody() {
   return h`<div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p>
   <div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>`;
 }
+const setCustomize = () => h`<section class="card">${layoutHtml()}</section>${priorityCard()}${navOrderCard()}${navBarCard()}<section class="card">${tabOrderHtml()}</section>`;
 VIEWS.settings = {
   render() {
     const m = { motivation: ['appearance', 'mot'], audio: ['general', 'sound'], language: ['general', 'language'], about: ['general', 'about'] }[SET.tab];
     if (m) { SET.tab = m[0]; SET.acc = m[1]; }
-    if (SET.tab !== 'appearance') SET.tab = 'general';
-    return h`${pageHead(t('nav_settings'), h`<button class="ab" data-act="setSearch" aria-label="${t('set_search_ph')}" title="${t('set_search_ph')}">${ic('search', 20)}</button>`)}${SET.sopen ? setSearchBox() : ''}<a class="row-item setlink" href="#/layout"><span class="dci">${ic('home', 18)}</span><span class="rmain"><b>${t('customize_dashboard')}</b><small>${t('layout_help')}</small></span>${ic('right', 18)}</a>${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`]], SET.tab, 'setTab')}${SET.tab === 'appearance' ? setAppearance() : setGeneral()}`;
+    if (SET.tab !== 'appearance' && SET.tab !== 'customize') SET.tab = 'general';
+    return h`${pageHead(t('nav_settings'), h`<button class="ab" data-act="setSearch" aria-label="${t('set_search_ph')}" title="${t('set_search_ph')}">${ic('search', 20)}</button>`)}${SET.sopen ? setSearchBox() : ''}${tabs([['general', h`${ic('settings', 16)} ${t('general')}`], ['appearance', h`${ic('palette', 16)} ${t('appearance')}`], ['customize', h`${ic('home', 16)} ${t('customize')}`]], SET.tab, 'setTab')}${SET.tab === 'customize' ? setCustomize() : SET.tab === 'appearance' ? setAppearance() : setGeneral()}`;
   },
   after() {
+    if (SET.tab === 'customize') initLayoutDrag();
   },
 };
 ACT.setTab = d => { if (SET.tab === 'appearance') revertTheme(); SET.tab = d.v; SET.acc = ''; refresh(); };
@@ -12334,6 +12409,13 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.5', date: '2026-12-31', items: ['wn_v1495'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.4', date: '2026-12-31', items: ['wn_v1494'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.3', date: '2026-12-31', items: ['wn_v1493'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.2', date: '2026-12-31', items: ['wn_v1492'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.1', date: '2026-12-31', items: ['wn_v1491'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.0', date: '2026-12-31', items: ['wn_v1490'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.48.3', date: '2026-12-31', items: ['wn_v1483'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.48.2', date: '2026-12-30', items: ['wn_v1482'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.48.1', date: '2026-12-30', items: ['wn_v1481'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.48.0', date: '2026-12-30', items: ['wn_v1480'] },
@@ -12827,6 +12909,7 @@ function vaNav() {
     if (VA.greetAt && Date.now() - VA.greetAt < 6000) return;
     if (VA.noNav && Date.now() < VA.noNav) return;   /* a voice command already said where we are going */
     if (r === VA.lastNav && Date.now() - (VA.lastNavAt || 0) < 4000) return;
+    VA.said = VA.said || {}; if (VA.said[r]) return; VA.said[r] = 1;   /* each tab is announced only once until the app is closed and opened again */
     VA.lastNav = r; VA.lastNavAt = Date.now(); VA.lastSub = vaSub(r);
     vaWhenActive(() => { if (vaAuto()) vaSpeak(vaAutoMsg(r), { quiet: true, L: 'en' }); });
   }, 900);
@@ -13550,7 +13633,7 @@ function hfRows() {
   setInterval(() => { try {
     const r = curRoute(), sub = r === 'settings' ? '' : vaSub(r), k = r + '|' + sub; if (k === key) return;
     const same = key.split('|')[0] === r; key = k; if (!same || !sub) return;
-    clearTimeout(t); t = setTimeout(() => { const c = vaCfg(); if (!vaAuto() || c.entry === false || (c.mods && c.mods[r] === false)) return; if (document.hidden || (VA.noNav && Date.now() < VA.noNav)) return; vaSpeak(vaAutoMsg(r, sub), { quiet: true, L: 'en' }); }, 450);
+    clearTimeout(t); t = setTimeout(() => { const c = vaCfg(); if (!vaAuto() || c.entry === false || (c.mods && c.mods[r] === false)) return; if (document.hidden || (VA.noNav && Date.now() < VA.noNav)) return; VA.said = VA.said || {}; if (VA.said[k]) return; VA.said[k] = 1; vaSpeak(vaAutoMsg(r, sub), { quiet: true, L: 'en' }); }, 450);
   } catch (e) { } }, 400);
 })();
 
@@ -15028,7 +15111,7 @@ Object.assign(VMA, {
   rpEye: v => { vaSet({ eyeCol: v, eyeSet: true }); rbColor(); },
   rpMini: () => { vaSet({ rbMini: !vaCfg().rbMini }); lifeLook(); },
   rpHelp: () => { try { lifeHelp(); } catch (e) { } },
-  rpSet: () => { SET.tab = SET.tab; SET.acc = 'pet'; go('settings'); }
+  rpSet: () => { SET.tab = 'general'; SET.acc = 'pet'; go('settings'); }
 });
 /* eye colour: keep the saved value valid (old names migrate) */
 (function () { try { const c = vaCfg(); if (RB_EYE_OLD[c.eyeCol]) vaSet({ eyeCol: RB_EYE_OLD[c.eyeCol] }); } catch (e) { } })();
@@ -15876,12 +15959,16 @@ async function demoBoot() {
     if (DEMO_LOCKED.includes(r) && !DEMO_TRIAL[r]) { e.preventDefault(); e.stopPropagation(); demoPromo('lock', r); }
   }, true);
   demoBar(); setInterval(demoBar, 1200); demoWatch();
+  /* home workout: visible, but ticking / editing / walking needs the full version */
+  ['hwAll', 'hwChange', 'hwFinish', 'hwOpen', 'hwTick', 'hwUse', 'hwWalkCancel', 'hwWalkGo', 'hwWalkMin', 'hwWalkSave', 'hwWalkStop'].forEach(k => { ACT[k] = () => demoPromo('add'); });
+  CHG.hwVal = () => demoPromo('add');
   addEventListener('hashchange', () => { const r = curRoute(); if (DEMO_LOCKED.includes(r) && !DEMO_TRIAL[r]) { DEMO_TRIAL[r] = 0; } });
 }
 
 /* demo: everything is visible, but any plus / add button opens the purchase popup */
 const DM_PLUS = 'M12 5v14M5 12h14';
-const dmIsAdder = el => { const a = el.dataset.act || ''; return /(New|Add|Create)$|^(add|new)[A-Z]|^qa$|^quickMenu$/.test(a) || el.classList.contains('fab') || el.innerHTML.includes(DM_PLUS); };
+const DM_LOCK_ACT = /^(hw(Tick|All|Finish|Use|Change|Walk[A-Za-z]*)|copyBackup|showBackupText|snap[A-Za-z]*|imp[A-Za-z]*|paste[A-Za-z]*|doExport|doShare|diag[A-Za-z]*)$/;
+const dmIsAdder = el => { const a = el.dataset.act || ''; if (DM_LOCK_ACT.test(a)) return true; return /(New|Add|Create)$|^(add|new)[A-Z]|^qa$|^quickMenu$/.test(a) || el.classList.contains('fab') || el.innerHTML.includes(DM_PLUS); };
 function demoClean() {
   const v = document.getElementById('view');
   if (v && !v.querySelector(':scope > .dm-strip')) { const d = document.createElement('div'); d.className = 'dm-strip'; d.innerHTML = h`<span>${vt('Demo preview · Full version', 'டெமோ preview · முழு வெர்ஷன்')} <b>${DEMO_PRICE}</b></span><button type="button" data-act="demoBuy">${vt('Buy', 'வாங்க')}</button>`.s; v.prepend(d); }
@@ -15893,6 +15980,9 @@ function demoWatch() {
     const el = e.target.closest && e.target.closest('button,a,[data-act]'); if (!el || el.closest('#demobar,.dm-box,.dm-strip')) return;
     if (dmIsAdder(el)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); demoPromo('add'); }
   }, true);
+  /* uploads / file pickers and workout inputs are locked too */
+  addEventListener('click', e => { const f = e.target.closest && e.target.closest('input[type=file]'); if (f) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); demoPromo('add'); } }, true);
+  ['change', 'input'].forEach(ev => addEventListener(ev, e => { const el = e.target.closest && e.target.closest('[data-change^="hw"],[data-input^="hw"]'); if (el) { e.stopPropagation(); e.stopImmediatePropagation(); if ('value' in el) el.value = el.defaultValue || ''; if (ev === 'change') demoPromo('add'); } }, true));
 }
 
 /* 53a-demo-qr.js */
@@ -15972,13 +16062,16 @@ function renderView() {
   try { updateBk(); } catch (e) { }
   try { const tb = v.querySelector('.tabs'), on = tb && tb.querySelector('.tab.on'); if (on && tb.scrollWidth > tb.clientWidth) tb.scrollLeft = on.offsetLeft - (tb.clientWidth - on.offsetWidth) / 2; } catch (e) { }
 }
+/* tapping Settings while already on Settings goes back to the General tab */
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href="#/settings"],[data-act="goSettings"]'); if (a && curRoute() === 'settings' && SET.tab !== 'general') { SET.tab = 'general'; SET.acc = ''; refresh(); } }, true);
 function refresh() { renderView(); updateBell(); }
-function fullRender() { shell(); renderView(); }
+function fullRender() { const y = window.scrollY, r = curRoute(); shell(); renderView(); if (_lastRoute === r) window.scrollTo(0, y); }
 window.addEventListener('hashchange', () => {
   const r = curRoute();
   if (_lastRoute === 'settings' && r !== 'settings') revertTheme();
   if (r !== 'notes') { NS.edit = null; NS.dirty = false; }
   if (_lastRoute && _lastRoute !== r) { try { resetPageState(_lastRoute); } catch (e) { } }
+  if (r === 'settings' && _lastRoute !== 'settings') { if (Date.now() - (SET.keepAt || 0) < 3000) SET.keepAt = 0; else if (SET.tab === 'customize') SET.tab = 'general'; }
   closeModal(true); document.querySelectorAll('.overlay.closing').forEach(o => o.remove()); fullRender(); window.scrollTo(0, 0); _lastRoute = r; Music.onSection(r); $('#view')?.focus({ preventScroll: true });
 });
 
