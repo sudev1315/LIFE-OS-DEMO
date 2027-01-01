@@ -2514,6 +2514,24 @@ body.is-demo .fab{font-weight:800}
 .fl-th{position:relative;width:64px;height:48px;flex:none;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface2));color:var(--accent);border:0}
 .fl-pl{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff}
 .fl-en{flex:1;min-width:0;display:flex;flex-direction:column}.fl-en b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl-tx{display:block;white-space:pre-wrap;margin-top:2px}
+/* v1.54 fitness/walk timers */
+.ft-disp{font-size:3rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:14px 0}
+.ft-tbl{display:grid;gap:4px;font-size:.86rem}.ft-r{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:4px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--surface2)}.ft-r b{text-align:right;font-variant-numeric:tabular-nums}.ft-h{background:none;color:var(--muted);font-size:.74rem}.ft-t{background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:800}
+/* v1.54 cleanup: no blue bar on the active menu item, no bright top line on liquid glass, tidy sidebar music/tools */
+.nl.on::before,.sidebar .nl.on::before{display:none!important}
+html[data-skin^=lq][data-theme=light]{--gsh:inset 0 -1px 0 rgba(255,255,255,.4),0 22px 44px -26px color-mix(in srgb,var(--lx) 70%,transparent)}
+html[data-skin^=lq][data-theme=dark]{--gsh:inset 0 -1px 0 rgba(255,255,255,.06),0 22px 44px -24px rgba(0,8,50,.7)}
+html[data-skin^=lq] .card :is(.card,.row-item,.stat,.btn:not(.primary),.chip,.dci){box-shadow:none!important}
+html[data-skin^=lq] :is(.card,.stat,.empty,.mini,.setlink,.seg,.tabs,.sidebar,.appbar,.bottomnav,.modal,.acc,.lay-row,.more-item,.theme){box-shadow:var(--gsh)!important}
+.side-acts{margin-top:auto;display:grid;gap:6px;padding:0 2px 6px}.side-acts .mini{margin:0!important;white-space:nowrap;padding:8px 12px!important;border-radius:14px!important;border-style:solid!important;font-size:.88rem}.side-acts .mini span:not(.mini-nx){flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.side-acts .mini-nx{margin-left:0}.side-acts .mini-nx.nx2{margin-left:0}.side-acts .mini-nx{width:22px;height:22px}
+.fc-badge{font-style:normal;font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink,#fff);vertical-align:middle;margin-left:4px;white-space:nowrap}
+html[data-skin^=lq] body::before{top:-15%;left:-15%;right:auto;bottom:auto;width:130%;height:max(130%,calc(130lvh / var(--zf,1)))}
+html[data-skin^=lq] body::after{height:max(100%,calc(100lvh / var(--zf,1)))}
+/* Compact/Tiny zoom shrinks 100vh heights -> fill the whole screen again (sidebar, page, content) */
+.content{min-height:calc(100vh / var(--zf,1))}
+@media(min-width:900px){html[data-skin^=lq] .sidebar{height:calc((100vh - 28px) / var(--zf,1))!important;top:14px}
+.sidebar nav{flex:1 1 auto;min-height:0;overflow:auto}.side-acts,.side-foot,.sidebar .brand{flex:none}}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 00-demo-flag.js */
 /* Demo flavour switch: `node build.mjs --demo` rewrites this to true (dist-demo/). The normal app is always false. */
@@ -2526,7 +2544,7 @@ const DEMO_TICK = new Set(['habitLogs', 'medLogs', 'careRoutines', 'careLogs', '
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.53.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.54.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2660,7 +2678,7 @@ const DEFAULT_S = {
   music: { on: true, vol: 0.05, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
   hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: true, lang: 'en', style: 'f', v2: 1, v3: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 10 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
-  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, qlinks: [], qlcats: [], fmLog: [], fmActs: [], myTools: [], fmEps: [], fmNotes: [], fmListenAct: 'podcast', use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
+  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, qlinks: [], qlcats: [], fmLog: [], fmActs: [], myTools: [], fitTm: [], uiFD: false, fmEps: [], fmNotes: [], fmListenAct: 'podcast', use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
 function mergeSettings(base, stored) {
@@ -5149,6 +5167,7 @@ wn_v1520|Home now has a Tools strip at the top (tap the pencil to choose and reo
 wn_v1521|Tools is now one option in the menu, above Settings (no Home popup, no customising). Life score is now live and fair: only parts that apply to you count, and colours follow your theme. New Settings → Safety → Reset everything: type DELETE, then a 10 second Are-you-sure, then all data is erased (download a backup first, import it any time).|Tools இப்போ menu-ல Settings-க்கு மேல ஒரு option (Home popup இல்ல, customize இல்ல). Life score live + நியாயமா: உனக்கு பொருந்தும் பகுதிகள் மட்டும், theme நிறங்கள். புது Settings → Safety → Reset everything: DELETE type, 10 வினாடி Are-you-sure, அப்புறம் எல்லா data-வும் அழியும் (முதல்ல backup download, எப்போவும் import).|||
 wn_v1522|New Tools button in the top bar (before Settings): Focus Mode, Focus Analytics, Timer, Calculator, Goals, Themes, Quick links, plus Add more tools to keep any feature there. Life score and Lifetime progress cards are much smaller.|Top bar-ல (Settings-க்கு முன்) புது Tools button: Focus Mode, Focus Analytics, Timer, Calculator, Goals, Themes, Quick links + எந்த feature-ஐயும் சேர்க்க Add more tools. Life score, Lifetime progress cards ரொம்ப சின்னதா.|||
 wn_v1530|Top bar: music shows Previous ◀ and Next ▶ buttons only while music plays. Focus → new Listen tab: add podcast MP3 / video files, timer starts on Play and stops when you pause or leave, listening time goes to Analytics, plus optional 'What I learned' notes you can share. New activities: Podcast, Digital learning, Skills.|மியூசிக் ஓடும்போது மட்டும் top bar-ல Previous ◀ / Next ▶ தெரியும். Focus → புது Listen tab: podcast MP3 / video files சேர், Play அழுத்தினா timer தொடங்கும், pause அல்லது page விட்டு போனா நிற்கும், நேரம் Analytics-ல சேரும், 'என்ன கத்துக்கிட்டேன்' notes-ம் (share பண்ணலாம்). புது activities: Podcast, Digital learning, Skills.|||
+wn_v1540|Fitness → Timer: separate Fitness timer and Walk timer (also in Tools), each analysed on its own plus the total time tracked. Tools button now on PC sidebar. Founder's choice look (Liquid Frost, Tiny) is the default on new installs, with separate phone and PC layouts; Classic is still available. Tiny mode now fills the full screen height, cleaner sidebar music, removed the blue menu bar and the bright top line on liquid glass.|Fitness → Timer: தனி Fitness timer & Walk timer (Tools-லயும்), ஒவ்வொண்ணும் தனியா analyse ஆகும், மொத்த நேரமும் தெரியும். PC sidebar-ல Tools button. புது install-ல Founder's choice look (Liquid Frost, Tiny) default, phone & PC-க்கு தனி layout; Classic இருக்கும். Tiny mode இப்போ முழு screen height. Sidebar music clean, நீல menu bar & liquid glass மேல் line நீக்கம்.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -6109,7 +6128,10 @@ const uiSaveSoon = debounce(() => saveS({}), 300);
 INP.uiBlur = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), blur: +v }; applyUI(); const l = $('#ui-blur-l'); if (l) l.textContent = v + 'px'; uiSaveSoon(); };
 INP.uiGlassA = v => { S.ui = { ...UI_DEFAULT, ...(S.ui || {}), glassA: +v }; applyUI(); const l = $('#ui-ga-l'); if (l) l.textContent = v + '%'; uiSaveSoon(); };
 ACT.uiPerf = async d => { await uiSave({ perf: d.v }); refresh(); };
-ACT.uiReset = async () => { S.ui = { ...UI_DEFAULT }; await saveS({}); applyUI(); refresh(); };
+/* Founder's choice: the look the founder uses (Liquid Frost, Tiny). Applied once on a fresh install; phone and PC get their own layout. Classic stays available. */
+const founderUi = () => innerWidth >= 900 ? { skin: 'lqfrost', lqo: true, lqd: 'tiny', lqfx: 'lite', sbn: 'names', density: 'comfortable', radius: 'soft', cards: 'shadow', width: 'wide', wp: 100 } : { skin: 'lqfrost', lqo: true, lqd: 'tiny', lqfx: 'lite', sbn: '', density: 'spacious', radius: 'soft', cards: 'shadow', width: 'wide', wp: 100 };
+function founderBoot() { try { if (S.uiFD) return; const had = S.ui && S.ui.skin !== undefined; S.uiFD = true; if (!had) S.ui = { ...UI_DEFAULT, ...(S.ui || {}), ...founderUi() }; saveS({ uiFD: true, ui: S.ui }); } catch (e) { } }
+ACT.uiReset = async () => { S.ui = { ...UI_DEFAULT, ...founderUi() }; await saveS({}); applyUI(); refresh(); };
 /* per-section styling: accent colour, card style, spacing, corners and glass for one main tab */
 const secPut = async (sec, k, v) => { const o = { ...secUI(sec) }; if (v) o[k] = v; else delete o[k]; const n = { ...(S.secUI || {}) }; if (Object.keys(o).length) n[sec] = o; else delete n[sec]; S.secUI = n; await saveS({}); applyUI(); refresh(); };
 CHG.secSel = (v, el) => secPut(el.dataset.sec, el.dataset.k, v);
@@ -7156,7 +7178,7 @@ function fitBody() {
     case 'today': return todayTab();
     case 'plan': return planTab();
     case 'weight': return h`${weightTab()}${weightExtra()}`;
-    case 'timer': return h`${sessionTimerPanel()}${timerTab()}`;
+    case 'timer': return h`${ftCard()}${sessionTimerPanel()}${timerTab()}`;
     case 'stats': return statsTab();
     case 'music': return musicTab();
     case 'workouts': return h`${workoutTab()}${workoutExtra()}`;
@@ -7648,6 +7670,41 @@ ACT.mpClear = async () => {
   if (MP.audio) { MP.audio.pause(); MP.audio.removeAttribute('src'); } MP.cur = null; MP.playing = false;
   for (const x of mpTracks()) { try { await AUDB.del(x.id); } catch (e) { } MP.have.delete(x.id); MP.mem.delete(x.id); await DB.del('tracks', x.id); } mpBuildOrder(); refresh();
 };
+
+/* 12d-fit-timers.js */
+/* ================= Fitness timer + Walk timer (separate stopwatches, separate analytics, plus the total time tracked) ================= */
+const FT = { kind: 'fit', run: false, t0: 0, acc: 0 };
+const FT_KINDS = () => [['fit', '🏋️', vt('Fitness timer', 'Fitness timer')], ['walk', '🚶', vt('Walk timer', 'Walk timer')]];
+const ftNow = () => FT.acc + (FT.run ? Date.now() - FT.t0 : 0);
+const ftFmt = ms => { const s = Math.floor(ms / 1000), hh = Math.floor(s / 3600); return (hh ? hh + ':' : '') + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60); };
+const ftRows = (k, a, b) => (S.fitTm || []).filter(x => (!k || x.k === k) && x.d >= a && x.d <= b);
+const ftMin = s => fmMin(s / 60);
+async function ftSave() {
+  if (FT.run) { FT.acc += Date.now() - FT.t0; FT.run = false; }
+  const s = Math.round(FT.acc / 1000); FT.acc = 0; if (s < 5) return false;
+  await saveS({ fitTm: [...(S.fitTm || []), { id: uid(), d: todayStr(), k: FT.kind, s, at: Date.now() }] }); return true;
+}
+ACT.ftKind = async d => { if (FT.run || FT.acc) { await ftSave(); } FT.kind = d.v; refresh(); };
+ACT.ftGo = async () => { if (FT.run) { FT.acc += Date.now() - FT.t0; FT.run = false; } else { FT.t0 = Date.now(); FT.run = true; } refresh(); };
+ACT.ftDone = async () => { const ok = await ftSave(); toast(ok ? vt('Saved', 'Save ஆச்சு') : vt('Too short to save', 'ரொம்ப குறைவு'), ok ? 'ok' : 'warn'); if (ok) sound('success'); refresh(); };
+setInterval(() => { if (!FT.run) return; const e = document.getElementById('ft-disp'); if (e) e.textContent = ftFmt(ftNow()); }, 500);
+addEventListener('pagehide', () => { if (FT.run || FT.acc) ftSave(); });
+function ftStats() {
+  const td = todayStr(), rg = [['today', vt('Today', 'இன்று'), td, td], ['week', vt('7 days', '7 நாள்'), addDays(td, -6), td], ['month', vt('30 days', '30 நாள்'), addDays(td, -29), td], ['all', vt('All time', 'மொத்தம்'), '0000-00-00', '9999-99-99']];
+  const v = (k, r) => sum(ftRows(k, r[2], r[3]), x => x.s);
+  return h`<div class="ft-tbl"><div class="ft-r ft-h"><span></span>${rg.map(r => h`<b>${r[1]}</b>`)}</div>
+  ${FT_KINDS().map(([k, e, n]) => h`<div class="ft-r"><span>${e} ${n}</span>${rg.map(r => h`<b>${ftMin(v(k, r))}</b>`)}</div>`)}
+  <div class="ft-r ft-t"><span>∑ ${vt('Total tracked', 'மொத்த நேரம்')}</span>${rg.map(r => h`<b>${ftMin(v('', r))}</b>`)}</div></div>`;
+}
+function ftCard() {
+  const k = FT.kind, ms = ftNow(), can = !FT.run && FT.acc >= 5000;
+  return h`<section class="card ft"><div class="ch"><h3>${ic('timer', 18)} ${vt('Fitness & Walk timers', 'Fitness & Walk timers')}</h3></div>
+  <div class="seg">${FT_KINDS().map(([x, e, n]) => h`<button type="button" class="${k === x ? 'on' : ''}" data-act="ftKind" data-v="${x}">${e} ${n}</button>`)}</div>
+  <div class="ft-disp" id="ft-disp">${ftFmt(ms)}</div>
+  <div class="row center"><button class="btn primary big-btn" data-act="ftGo" data-nosound="1">${ic(FT.run ? 'pause' : 'play', 18)} ${FT.run ? t('tm_pause') : (FT.acc ? t('tm_resume') : t('tm_start'))}</button>${(FT.run || FT.acc) ? h`<button class="btn" data-act="ftDone">${ic('check', 16)} ${vt('Save', 'Save')}</button>` : ''}</div>
+  <h4 style="margin:16px 0 6px">${vt('Time analysed', 'Analyse ஆன நேரம்')}</h4>${ftStats()}
+  <p class="muted small" style="margin-top:6px">${vt('Each timer is tracked on its own. The last row is the total time you spent on fitness & health timers.', 'ஒவ்வொரு timer-ம் தனியா analyse ஆகும். கடைசி வரி fitness & health timers-ல மொத்தம் எவ்வளவு நேரம்னு காட்டும்.')}</p></section>`;
+}
 
 /* 12d-homeworkout.js */
 /* ================= v1.46: Home workout (6 ready plans, tick / sets / reps tracking) + Walk timer ================= */
@@ -9546,7 +9603,7 @@ VIEWS.hub = { render() {
 ACT.crOpen = () => { CR.tab = 'dashboard'; };
 
 /* ---------- Shortcut menu (three-dot) ---------- */
-ACT.menuGo = d => { closeModal(); if (d.r === 'studies' && d.tab) ST.tab = d.tab; if (d.r === 'notes' && d.tab) NS.tab = d.tab; if (d.r === 'settings' && d.tab) { SET.tab = d.tab; SET.acc = ''; SET.keepAt = Date.now(); } if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') FIT.tab = d.tab; if (curRoute() === d.r) refresh(); else go(d.r); };
+ACT.menuGo = d => { closeModal(); if (d.r === 'studies' && d.tab) ST.tab = d.tab; if (d.r === 'notes' && d.tab) NS.tab = d.tab; if (d.r === 'settings' && d.tab) { SET.tab = d.tab; SET.acc = ''; SET.keepAt = Date.now(); } if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') { const q = d.tab.split(':'); FIT.tab = q[0]; if (q[1]) FT.kind = q[1]; } if (curRoute() === d.r) refresh(); else go(d.r); };
 ACT.openMenu = () => {
   const item = (r, i, label, tab) => h`<button class="more-item sc" style="--hue:var(--accent)" data-act="menuGo" data-r="${r}" ${tab ? raw(`data-tab="${tab}"`) : ''}><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${label}</span></button>`;
   const grp = (title, items) => h`<div class="sc-h">${title}</div><div class="moregrid sc-grid">${items}</div>`;
@@ -10664,7 +10721,7 @@ function purchaseInsights() {
 /* ================= Tools (button in the top bar, left of Settings) + Lifetime progress ================= */
 const TL_BASE = [  /* id, icon, [en, ta], route, tab */
   ['focus', 'target', ['Focus Mode', 'Focus Mode'], 'studies', 'focus'], ['fstats', 'chart', ['Focus Analytics', 'Focus Analytics'], 'studies', 'fstats'],
-  ['timer', 'timer', ['Timer', 'டைமர்'], 'fitness', 'timer'], ['calc', 'calc', ['Calculator', 'கால்குலேட்டர்'], 'finance', 'calc'],
+  ['fittm', 'timer', ['Fitness timer', 'Fitness timer'], 'fitness', 'timer:fit'], ['walktm', 'timer', ['Walk timer', 'Walk timer'], 'fitness', 'timer:walk'], ['timer', 'timer', ['Timer', 'டைமர்'], 'fitness', 'timer'], ['calc', 'calc', ['Calculator', 'கால்குலேட்டர்'], 'finance', 'calc'],
   ['goals', 'trophy', ['Goals', 'இலக்குகள்'], 'goals', ''], ['themes', 'palette', ['Themes', 'Themes'], 'settings', 'appearance'],
   ['links', 'link', ['Quick links', 'Quick links'], 'notes', 'links']];
 const TL_EXTRA = () => [['audience', 'chart', ['Creator analytics', 'Creator analytics'], 'creator', 'audience'], ['plan', 'check', ['Today Plan', 'இன்றைய திட்டம்'], 'plan', ''], ['hub', 'grid', [t('all_dashboards'), t('all_dashboards')], 'hub', ''], ['whatsnew', 'sparkle', [t('wn_title'), t('wn_title')], 'whatsnew', ''], ['data', 'data', [t('nav_data'), t('nav_data')], 'data', ''],
@@ -11367,7 +11424,7 @@ CHG.mcRich = async v => { await mcSave({ rich: !!v }); toast(t(v ? 'mc_toast_on'
 const SKIN_LIST = [['classic', 'skin_classic', 'skin_classic_s'], ['jobgio', 'skin_jobgio', 'skin_jobgio_s'], ['clean', 'skin_clean', 'skin_clean_s'], ['widget', 'skin_widget', 'skin_widget_s'], ['quantro', 'skin_quantro', 'skin_quantro_s'], ['finexy', 'skin_finexy', 'skin_finexy_s'], ['glass', 'skin_glass', 'skin_glass_s'], ['lqfrost', 'skin_lqfrost', 'skin_lqfrost_s'], ['lqblue', 'skin_lqblue', 'skin_lqblue_s'], ['lqaurora', 'skin_lqaurora', 'skin_lqaurora_s']];
 function skinCard() {
   const u = (S.ui || {}).skin, cur = SKIN_LIST.some(x => x[0] === u) ? u : 'classic';
-  const opt = ([k, ttl, sub]) => h`<div class="ls-wrap"><button type="button" class="ls-eye" data-act="skinPrev" data-v="${k}" title="${t('prev_t')}" aria-label="${t('prev_t')}">${ic('eye', 15)}</button><button type="button" class="ls-opt ${cur === k ? 'on' : ''}" data-act="skinPick" data-v="${k}" aria-pressed="${cur === k}"><span class="ls-img"><span class="skin-prev ${k}"><i></i><i></i><i></i><b></b></span></span><b>${coinCan('skin:' + k) ? '' : ic('lock', 13)} ${t(ttl)}</b><small>${t(sub)}</small>${cur === k ? h`<i class="ls-tick">${ic('check', 14)}</i>` : ''}</button></div>`;
+  const opt = ([k, ttl, sub]) => h`<div class="ls-wrap"><button type="button" class="ls-eye" data-act="skinPrev" data-v="${k}" title="${t('prev_t')}" aria-label="${t('prev_t')}">${ic('eye', 15)}</button><button type="button" class="ls-opt ${cur === k ? 'on' : ''}" data-act="skinPick" data-v="${k}" aria-pressed="${cur === k}"><span class="ls-img"><span class="skin-prev ${k}"><i></i><i></i><i></i><b></b></span></span><b>${coinCan('skin:' + k) ? '' : ic('lock', 13)} ${t(ttl)}${k === 'lqfrost' ? h` <em class="fc-badge">${vt('Founder’s choice', 'Founder’s choice')}</em>` : ''}</b><small>${t(sub)}</small>${cur === k ? h`<i class="ls-tick">${ic('check', 14)}</i>` : ''}</button></div>`;
   const lc = /^#[0-9a-f]{6}$/i.test((S.ui || {}).lqc || '') ? S.ui.lqc : '#1951fc', LQC = ['#1951fc', '#0ea5e9', '#14b8a6', '#22c55e', '#8b5cf6', '#ec4899', '#f97316'];
   const dn = ['cozy','compact','tiny'].includes((S.ui||{}).lqd) ? S.ui.lqd : 'compact', fx = (S.ui||{}).lqfx === 'full' ? 'full' : 'lite', isLq = /^lq/.test(cur), szOn = (S.ui || {}).lqo !== false, sk = /^#[0-9a-f]{6}$/i.test((S.ui || {}).skc || '') ? S.ui.skc : '', sbn = ['icons', 'names'].includes((S.ui || {}).sbn) ? S.ui.sbn : 'auto';
   const sg = (act, val, items) => h`<div class="seg lq-seg">${items.map(([k, l]) => h`<button type="button" class="${val === k ? 'on' : ''}" data-act="${act}" data-v="${k}">${t(l)}</button>`)}</div>`;
@@ -12719,6 +12776,7 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.54.0', date: '2027-01-01', items: ['wn_v1540'] },
   { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.53.0', date: '2027-01-01', items: ['wn_v1530'] },
   { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.52.2', date: '2027-01-01', items: ['wn_v1522'] },
   { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.52.1', date: '2027-01-01', items: ['wn_v1521'] },
@@ -16235,6 +16293,7 @@ setTimeout(() => {
 
 /* ---------- start-up fixes (run once per launch, right after settings load) ---------- */
 function bootFixes() {
+  founderBoot();
   /* music settings always have a map (an old/imported backup without it crashed Settings: "reading '_all'") */
   if (!S.music || typeof S.music !== 'object') S.music = { on: true, vol: 0.05, map: {} };
   if (!S.music.map || typeof S.music.map !== 'object') S.music = { ...S.music, map: {} };
@@ -16476,7 +16535,7 @@ function shell() {
   const r = curRoute();
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${k === 'creator' ? t('nav_creator_s') : t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
-  $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
+  $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav><div class="side-acts"><button class="mini sb-tools" data-act="toolsOpen" aria-label="${t('sc_tools')}">${ic('wrench', 16)} <span>${t('sc_tools')}</span></button>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${vt('Music', 'மியூசிக்')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgPrev" data-nosound="1" aria-label="${t('prev')}" hidden>${ic('prev', 14)}</span><span class="mini-nx nx2" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}</div><div class="side-foot muted small">v${APP_VERSION}</div></aside>
   <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${r === 'home' && S.music.on ? h`<button class="ab ab-skip ab-prev" id="ab-prev" data-act="bgPrev" data-nosound="1" aria-label="${t('prev') || 'Previous'}">${ic('prev', 16)}</button><button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-skip ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}">${ic('next', 16)}</button>` : ''}${vaHeadBtn('bar')}${r === 'home' ? h`<button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button>` : ''}${r === 'settings' || r === 'layout' ? '' : h`<button class="ab" data-act="toolsOpen" aria-label="${t('sc_tools')}" title="${t('sc_tools')}">${ic('wrench', 22)}</button>`}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
