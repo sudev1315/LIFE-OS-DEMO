@@ -2460,6 +2460,60 @@ body.is-demo .fab{font-weight:800}
 .no-row{flex-wrap:nowrap;gap:4px;padding:5px 8px;min-height:0}.no-row .rmain b{font-size:.92rem}.no-row .rmain small{font-size:.72rem}
 .no-row .btn.sm{width:32px;height:32px;min-width:0;padding:0;display:inline-grid;place-items:center;font-size:.8rem;border-radius:10px;flex:none}
 .no-row.no-hid{opacity:.6}.no-row.no-hid .btn{pointer-events:auto}
+
+/* v1.50.1 habits grid: 5 rows visible, smooth inner scroll, sticky header/totals/name column */
+.hg-wrap.hg-scroll{overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;scrollbar-width:thin}
+.hg-wrap{touch-action:pan-x pan-y}
+.hg-scroll .hg thead th{position:sticky;z-index:3}
+.hg-scroll .hg thead tr:nth-child(1) th{top:0}.hg-scroll .hg thead tr:nth-child(2) th{top:var(--hg-h1,28px)}.hg-scroll .hg thead tr:nth-child(3) th{top:var(--hg-h2,56px)}
+.hg-scroll .hg thead th.hn{z-index:5}
+.hg-scroll .hg tfoot th,.hg-scroll .hg tfoot td{position:sticky;background:var(--surface);z-index:3}
+.hg-scroll .hg tfoot th.hn{z-index:5}
+.hg-scroll .hg tfoot tr:nth-child(1) >*{bottom:var(--hg-f2,66px)}.hg-scroll .hg tfoot tr:nth-child(2) >*{bottom:var(--hg-f1,33px)}.hg-scroll .hg tfoot tr:nth-child(3) >*{bottom:0}
+
+/* v1.51 Focus Mode */
+.fm-acts .chip{display:inline-flex;align-items:center;gap:6px}.fm-e{font-size:1.15em;line-height:1}
+.fm-cust{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px}.fm-cc .linkish{margin-left:4px;opacity:.7}
+.fm-break .big{color:var(--good,#16a34a)}
+.fm-bars{display:grid;gap:10px}.fm-bar-r{display:grid;grid-template-columns:minmax(90px,34%) 1fr auto 38px;gap:8px;align-items:center}
+.fm-bl{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fm-bt{height:10px;border-radius:99px;background:color-mix(in srgb,var(--muted) 18%,transparent);overflow:hidden}.fm-bt i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+.seg-row{margin:10px 0}
+
+/* v1.52 Home tools + lifetime */
+.ht-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.ht-i{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:16px;border:1px solid var(--line,rgba(0,0,0,.08));background:color-mix(in srgb,var(--accent) 7%,var(--surface));text-align:center;font-size:.78rem;cursor:pointer;transition:transform .12s}
+.ht-i:active{transform:scale(.96)}.ht-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.ht-list{display:grid;gap:6px;margin:8px 0 14px}.ht-ed{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:1px solid var(--line,rgba(0,0,0,.08))}.ht-ed.on{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.ht-tg{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:0;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}.ht-ed.on .ht-tg{background:var(--accent);color:#fff}.ht-n{flex:1;font-weight:600}
+.lt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:1}.lt-s{display:flex;flex-direction:column;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}.lt-s b{font-size:1.05rem}.lt-s small{color:var(--muted);font-size:.7rem}
+@media(max-width:560px){.lt-grid{grid-template-columns:repeat(2,1fr)}.lt-card .ls-row{flex-direction:column;align-items:stretch}}
+
+/* v1.52.2 compact score cards */
+.cmp{padding:12px 14px!important}.cmp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.cmp-h h3{font-size:.95rem;margin:0;display:flex;align-items:center;gap:6px}
+.cmp-row{display:flex;gap:12px;align-items:center}.cmp-row>.ring{flex:none}
+.cmp-mini{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cmp-i{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);text-align:left;min-width:0}
+.cmp-i span{display:flex;flex-direction:column;line-height:1.15;min-width:0}.cmp-i b{font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmp-i small{font-size:.68rem}
+.lt-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lt-s{padding:5px 8px!important;border-radius:10px!important;background:var(--surface2)!important;border:1px solid var(--border)}.lt-s b{font-size:.92rem!important}.lt-s small{font-size:.66rem!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:560px){.lt-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.lt-card .cmp-row{flex-direction:row!important}}
+/* v1.52.2 top bar: room for the Tools button on small phones */
+@media(max-width:480px){.appbar{gap:4px;padding-left:calc(8px + env(safe-area-inset-left))!important;padding-right:calc(8px + env(safe-area-inset-right))!important}.appbar .ab{width:34px!important;height:36px!important;min-width:0;flex:0 1 auto;border-radius:12px!important;padding:0}.appbar .abt{min-width:0;flex:1 1 0}.appbar .abt small{display:none}}
+
+/* v1.53 music skip buttons slide in only while music plays */
+.appbar .ab-skip:not(.show){width:0!important;min-width:0!important;padding:0!important;margin:0 -3px!important;opacity:0;transform:scale(.4);overflow:hidden;border-width:0!important;pointer-events:none;flex:0 0 0!important}
+.appbar .ab-skip{transition:width .3s ease,margin .3s ease,opacity .25s ease,transform .3s ease}
+.appbar .ab-skip.show{width:30px!important;min-width:30px!important;opacity:1;transform:none}
+@media(max-width:480px){.appbar .ab-skip.show{width:28px!important;min-width:28px!important}}
+/* v1.53 Focus → Listen */
+.fl-now{display:flex;gap:12px;align-items:center;margin:12px 0 6px}.fl-art{width:76px;height:76px;flex:none;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface2));color:var(--accent)}.fl-art img,.fl-th img{width:100%;height:100%;object-fit:cover}
+.fl-meta{min-width:0}.fl-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl-clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}.fl-clock.on{color:var(--accent)}
+.fl-seek{display:flex;align-items:center;gap:8px;margin:8px 0}.fl-seek input{flex:1}
+.fl-list{display:grid;gap:8px}.fl-ep{display:flex;gap:10px;align-items:center;padding:6px;border-radius:14px;border:1px solid var(--border)}.fl-ep.on{background:color-mix(in srgb,var(--accent) 9%,transparent);border-color:var(--accent)}
+.fl-th{position:relative;width:64px;height:48px;flex:none;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface2));color:var(--accent);border:0}
+.fl-pl{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff}
+.fl-en{flex:1;min-width:0;display:flex;flex-direction:column}.fl-en b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fl-tx{display:block;white-space:pre-wrap;margin-top:2px}
 </style></head><body><div id="app"><p style="padding:24px;font-family:sans-serif">Loading…</p></div><noscript>JavaScript is required.</noscript><script>'use strict';
 /* 00-demo-flag.js */
 /* Demo flavour switch: `node build.mjs --demo` rewrites this to true (dist-demo/). The normal app is always false. */
@@ -2472,7 +2526,7 @@ const DEMO_TICK = new Set(['habitLogs', 'medLogs', 'careRoutines', 'careLogs', '
    Personal Life Management System — core utilities + local DB
    Local-first: all data lives in IndexedDB on this device.
    ============================================================ */
-const APP_VERSION='1.50.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
+const APP_VERSION='1.53.0', SCHEMA_VERSION = 9 /* IndexedDB version */, BACKUP_SCHEMA = 9 /* shape of exported backup files – independent of app + DB version */, DB_NAME = 'LifeOS', APP_ID = 'LifeOS';
 const DATA_STORES = ['incomes', 'expenses', 'categories', 'jars', 'jarTx', 'medicines', 'medLogs', 'careRoutines', 'careLogs',
   'weights', 'workouts', 'habits', 'habitLogs', 'wishlist', 'ideas', 'videos', 'audience', 'notes', 'fitPlans', 'fitSessions', 'tracks', 'loans', 'deals', 'snippets', 'subjects', 'studyNotes', 'studySessions', 'goals', 'goalMilestones', 'goalTasks', 'goalLogs', 'goalReviews', 'flClients', 'flProjects', 'coinTx', 'tombstones'];
 const ALL_STORES = [...DATA_STORES, 'settings'];
@@ -2558,6 +2612,7 @@ const DB = {
     } catch (e) { console.error('DB init failed', e); this.idb = null; this.ok = false; }
   },
   _w(store, op, arg) {
+    if (window.__wiping && op !== 'clear') return Promise.resolve();
     if (!this.idb) return Promise.resolve();
     return new Promise((res, rej) => {
       const t = this.idb.transaction(store, 'readwrite'), s = t.objectStore(store);
@@ -2605,7 +2660,7 @@ const DEFAULT_S = {
   music: { on: true, vol: 0.05, map: {} },
   font: { family: 'clean', size: 'md' }, waitDays: 7, currency: '₹', linkFetch: 'ask', ocrMode: 'ask', groupApps: false, fetchProxy: '', medGrace: 60,
   hbStyle: { pc: 'new', mobile: 'old' }, voice: { on: true, lang: 'en', style: 'f', v2: 1, v3: 1, voice: {}, rate: 1, vol: 1, greet: true, remind: true, mods: {}, bk: 10 }, coins: { cfg: {}, codes: [], deco: '', gf: false, pin: '', updatedAt: 0 }, mc: { on: false, colors: {} }, flAgency: null, navOrder: [], navHidden: [], navNames: {}, moneyPlan: null, consults: [], notif: { meds: true, habits: true, purchases: true }, missedPopup: true,
-  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, qlinks: [], qlcats: [], use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
+  welcomed: false, tourAsked: false, featAsked: false, tanim: true, hw: { plan: '', day: '', ex: {}, walkMin: 20 }, qlinks: [], qlcats: [], fmLog: [], fmActs: [], myTools: [], fmEps: [], fmNotes: [], fmListenAct: 'podcast', use: {}, useSnz: 0, bgMusicQ: 0, lastExport: 0, fitGoal: null, music: { vol: 0.8, shuffle: false, repeat: 'off', last: null },
 };
 let S = JSON.parse(JSON.stringify(DEFAULT_S));
 function mergeSettings(base, stored) {
@@ -3996,7 +4051,7 @@ ow_empty_s|Add the products you bought with their link, amount and photo to see 
 ln_pending|Pending|நிலுவை|ബാക്കി|बाकी
 ln_pending_get|Pending to receive|வர வேண்டிய நிலுவை|കിട്ടാനുള്ള ബാക്കി|मिलने वाला बकाया
 ln_you_owe_x|You owe: {n}|நீங்கள் தர வேண்டியது: {n}|നിങ്ങൾ കൊടുക്കാനുള്ളത്: {n}|आपको देना है: {n}
-nav_studies|Studies|படிப்பு|പഠനം|पढ़ाई
+nav_studies|Focus|ஃபோக்கஸ்|ഫോക്കസ്|फोकस
 st_subjects|Subjects|பாடங்கள்|വിഷയങ്ങൾ|विषय
 st_timer|Study timer|படிப்பு டைமர்|പഠന ടൈമർ|स्टडी टाइमर
 st_pomodoro|Pomodoro|பொமோடோரோ|പോമോഡോറോ|पोमोडोरो
@@ -5086,6 +5141,14 @@ wn_v1493|Settings always opens on the General tab|Settings எப்போது
 wn_v1494|Home top gear button now opens Settings on the General tab|Home மேல் gear button இப்போ Settings-ஐ General tab-ல் திறக்கும்|||
 wn_v1495|Voice assistant announces each tab only once until the app is reopened|Voice assistant ஒவ்வொரு tab-ஐயும் app மீண்டும் திறக்கும் வரை ஒரு முறை மட்டுமே சொல்லும்|||
 wn_v1500|Voice: your words show live while you speak. Ask "who is the founder", say "catch me" / "follow me" / "stay there", open any Settings section by voice ("open language settings") in any language, and ask questions about the page you are on.|Voice: நீ பேசும்போதே வார்த்தைகள் live-ஆ தெரியும். "who is the founder", "catch me" / "follow me" / "stay there", "open language settings" போன்ற Settings voice commands (எந்த மொழியிலும்), இப்போ இருக்கிற page பத்தி கேள்விகள்.|||
+wn_v1501|Habits: habits are ordered morning to night (new optional Exact time field), the month grid shows 5 habits and scrolls smoothly inside, and the mouse pointer is smoother.|Habits: பழக்கங்கள் காலை முதல் இரவு வரை வரிசையா (புது optional Exact time), மாத அட்டவணை 5 habits காட்டி உள்ளேயே smooth-ஆ scroll ஆகும், mouse pointer smooth.|||
+wn_v1510|New tool: Focus Mode (Menu → Tools). Pick Study, Work, Editing, Drawing… or add your own activity with an emoji, run a focus timer with an optional break, and see time per activity for today, week, month or all time.|புது tool: Focus Mode (Menu → Tools). Study, Work, Editing, Drawing… அல்லது நீயே emoji-உடன் activity சேர்த்து, விருப்பமான break-உடன் focus timer ஓட்டு. இன்னைக்கு, வாரம், மாதம், எல்லாம் — activity வாரியா நேரம் analytics-ல பாரு.|||
+wn_v1511|Studies is now Focus. It has Focus (timer for Study, Work, Editing, Drawing or your own activities, with optional break) and Analytics tabs, plus your old Overview, Study timer, Subjects and Notes. Also in Menu → Tools.|Studies இப்போ Focus. Focus (Study, Work, Editing, Drawing அல்லது உன் activity-க்கு timer, விருப்ப break), Analytics tab-கள் + பழைய Overview, Study timer, Subjects, Notes. Menu → Tools-லயும் இருக்கு.|||
+dash_lifetime|Lifetime progress|வாழ்நாள் முன்னேற்றம்|||
+wn_v1520|Home now has a Tools strip at the top (tap the pencil to choose and reorder tools, switch light/dark and pick a style) and a Lifetime progress card: lifetime score out of 100, habits completed, tasks done, best streak, workouts and focus time.|Home-ல மேல Tools strip (pencil அழுத்தி tools தேர்வு/வரிசை, light/dark, style மாத்தலாம்) + Lifetime progress card: 100-க்கு lifetime score, முடிச்ச habits, tasks, best streak, workouts, focus நேரம்.|||
+wn_v1521|Tools is now one option in the menu, above Settings (no Home popup, no customising). Life score is now live and fair: only parts that apply to you count, and colours follow your theme. New Settings → Safety → Reset everything: type DELETE, then a 10 second Are-you-sure, then all data is erased (download a backup first, import it any time).|Tools இப்போ menu-ல Settings-க்கு மேல ஒரு option (Home popup இல்ல, customize இல்ல). Life score live + நியாயமா: உனக்கு பொருந்தும் பகுதிகள் மட்டும், theme நிறங்கள். புது Settings → Safety → Reset everything: DELETE type, 10 வினாடி Are-you-sure, அப்புறம் எல்லா data-வும் அழியும் (முதல்ல backup download, எப்போவும் import).|||
+wn_v1522|New Tools button in the top bar (before Settings): Focus Mode, Focus Analytics, Timer, Calculator, Goals, Themes, Quick links, plus Add more tools to keep any feature there. Life score and Lifetime progress cards are much smaller.|Top bar-ல (Settings-க்கு முன்) புது Tools button: Focus Mode, Focus Analytics, Timer, Calculator, Goals, Themes, Quick links + எந்த feature-ஐயும் சேர்க்க Add more tools. Life score, Lifetime progress cards ரொம்ப சின்னதா.|||
+wn_v1530|Top bar: music shows Previous ◀ and Next ▶ buttons only while music plays. Focus → new Listen tab: add podcast MP3 / video files, timer starts on Play and stops when you pause or leave, listening time goes to Analytics, plus optional 'What I learned' notes you can share. New activities: Podcast, Digital learning, Skills.|மியூசிக் ஓடும்போது மட்டும் top bar-ல Previous ◀ / Next ▶ தெரியும். Focus → புது Listen tab: podcast MP3 / video files சேர், Play அழுத்தினா timer தொடங்கும், pause அல்லது page விட்டு போனா நிற்கும், நேரம் Analytics-ல சேரும், 'என்ன கத்துக்கிட்டேன்' notes-ம் (share பண்ணலாம்). புது activities: Podcast, Digital learning, Skills.|||
 nav_coins|Coins & Rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 grp_coins|Coins & rewards|காயின்ஸ் & ரிவார்ட்ஸ்|||
 store_coinTx|Coin history|காயின் வரலாறு|||
@@ -5312,6 +5375,7 @@ const IC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
   users: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .8 3 2.7 3 6"/>',
   hash: '<path d="M5 9h15M4 15h15M10 4L8 20M16 4l-2 16"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
@@ -5559,8 +5623,9 @@ ACT.formDelete = async () => {
   document.addEventListener('scroll', () => tip.style.opacity = 0, true);
   /* full-chart hover / touch: nearest point, crosshair, label + every series value */
   const NS = 'http://www.w3.org/2000/svg', hide = svg => { const x = svg && svg.querySelector('.xh'); if (x) x.style.display = 'none'; };
+  let hvOn = false;
   const hover = e => {
-    const svg = e.target.closest && e.target.closest('svg.hv'); if (!svg) { document.querySelectorAll('svg.hv .xh').forEach(x => x.style.display = 'none'); return; }
+    const svg = e.target.closest && e.target.closest('svg.hv'); if (!svg) { if (hvOn) { hvOn = false; document.querySelectorAll('svg.hv .xh').forEach(x => x.style.display = 'none'); } return; } hvOn = true;
     let d = svg._hv; if (!d) { try { d = svg._hv = JSON.parse(svg.dataset.hv); } catch (_) { return; } }
     const r = svg.getBoundingClientRect(); if (!r.width) return;
     const vx = (e.clientX - r.left) / r.width * d.W; if (vx < d.pl - 14 || vx > d.W - d.pr + 14) { hide(svg); tip.style.opacity = 0; return; }
@@ -5808,7 +5873,9 @@ async function toggleLog(store, itemId, d) {
   else { await DB.put(store, { id: key, itemId, date: d, status: 'done', doneAt: Date.now() }); sound('complete'); if (typeof celebrate === 'function' && store === 'habitLogs') celebrate(activeHabits().filter(x => isScheduled(x, d)).every(x => dayStatus(x, 'habitLogs', d) === 'done')); }
 }
 const daysLabel = days => { const d = days || ALLDAYS; if (d.length === 7) return t('every_day'); return [1, 2, 3, 4, 5, 6, 0].filter(x => d.includes(x)).map(dowShort).join(' '); };
-const activeHabits = () => DB.all('habits').filter(x => !x.archived);
+/* morning -> night: exact time if set, else Morning 06:00 / Afternoon 13:00 / Evening 19:00, "anytime" last */
+const hbKey = x => { const m = /^(\d{1,2}):(\d{2})/.exec(x.time || ''); if (m) return +m[1] * 60 + +m[2]; return { am: 360, pm: 780, ev: 1140 }[x.part] ?? 1500; };
+const activeHabits = () => DB.all('habits').filter(x => !x.archived).sort((a, b) => (hbKey(a) - hbKey(b)) || (String(a.name) < String(b.name) ? -1 : String(a.name) > String(b.name) ? 1 : 0));
 
 /* ---------- medicines ---------- */
 const medLogId = (m, d, tm) => `${m}|${d}|${tm}`;
@@ -7763,6 +7830,7 @@ function openHabit(rec) {
       { name: 'icon', label: t('icon'), type: 'select', options: iconOptions(r.icon || '✅') },
       { name: 'freq', label: t('schedule'), type: 'select', options: [['daily', t('every_day')], ['days', t('selected_days')]] },
       { name: 'part', label: t('hb_part'), type: 'select', options: [['', t('hb_part_any')], ['am', t('hb_part_am')], ['pm', t('hb_part_pm')], ['ev', t('hb_part_ev')]] },
+      { name: 'time', label: vt('Exact time (optional)', 'சரியான நேரம் (விருப்பம்)'), type: 'time' },
       { name: 'startDate', label: t('start_date'), type: 'date', required: true },
       { name: 'days', label: t('selected_days'), type: 'days', hint: t('days_hint') },
       { name: 'targetDate', label: t('target_date'), type: 'date', hint: t('habit_target_hint') },
@@ -7840,7 +7908,7 @@ function habitsGrid() {
   let ms, days, me;
   if (win) { const we = HB.wEnd && HB.wEnd < td ? HB.wEnd : td; HB.wEnd = we === td ? '' : we; days = Array.from({ length: 28 }, (_, i) => addDays(we, -i)); ms = days[days.length - 1]; me = we; }
   else { ms = HB.month = monthStart(HB.month || td); days = hbMonthDays(ms); me = days[days.length - 1]; }
-  const hs = activeHabits().filter(x => x.startDate <= me && (!x.endDate || x.endDate >= ms)).sort((a, b) => ((HB_PART[a.part] ?? 3) - (HB_PART[b.part] ?? 3)) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const hs = activeHabits().filter(x => x.startDate <= me && (!x.endDate || x.endDate >= ms));
   /* weeks (Mon-Sun) inside this month */
   const weeks = []; days.forEach((d, k) => { if (!weeks.length || (win ? dow(days[k - 1]) === 1 : dow(d) === 1)) weeks.push([]); weeks[weeks.length - 1].push(d); });
   const st = {}; hs.forEach(x => days.forEach(d => { st[x.id + d] = dayStatus(x, 'habitLogs', d); }));
@@ -7857,7 +7925,7 @@ function habitsGrid() {
   };
   const collapse = win && !HB.wEnd, isDone = x => st[x.id + td] === 'done';
   const doneG = collapse ? hs.filter(isDone) : [], act = collapse ? hs.filter(x => !isDone(x)) : hs, LIM = 5;
-  const shown = win && !HB.showAll ? act.slice(0, LIM) : act, hidN = act.length - shown.length;
+  const shown = act, hidN = 0;
   const nameCell = x => h`<th class="hn"><button class="linkish" data-act="hbOpen" data-id="${x.id}" title="${x.name}">${x.icon || ''} ${win ? hbShort(x.name) : x.name}</button></th>`;
   const row = (x, g) => { const r = rowStat(x); return h`<tr data-g="${g}">${nameCell(x)}${days.map(d => cell(x, d))}${win ? '' : h`<td class="hs">${r.dn}/${r.s}</td><td class="hs"><b>${r.pct}%</b></td>`}</tr>`; };
   const rangeLbl = win ? `${fmtDate(ms, { day: 'numeric', month: 'short' })} – ${fmtDate(me, { day: 'numeric', month: 'short' })}` : fmtDate(ms, { month: 'long', year: 'numeric' });
@@ -7873,7 +7941,7 @@ function habitsGrid() {
     <tfoot><tr><th class="hn">${t('progress')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d <= td ? Math.round(g.dn / g.s * 100) + '%' : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr>
     <tr><th class="hn">${t('done')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${d <= td && g.s ? g.dn : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr>
     <tr><th class="hn">${t('hb_notdone')}</th>${days.map(d => { const g = dayAgg(d); return h`<td class="hf ${d === td ? 'td' : ''}">${g.s && d < td ? g.nd : ''}</td>`; })}${win ? '' : h`<td class="hs"></td><td class="hs"></td>`}</tr></tfoot></table></div>
-    ${win && (hidN > 0 || HB.showAll || doneG.length) ? h`<div class="hb-more">${hidN > 0 || HB.showAll ? h`<button class="btn sm" data-act="hbMore">${HB.showAll ? t('show_less') : t('show_more') + ' (' + hidN + ')'}</button>` : ''}${doneG.length ? h`<button class="btn sm" data-act="hbDoneG">✓ ${t('hb_done_today')} (${doneG.length}) ${HB.showDone ? '▴' : '▾'}</button>` : ''}</div>` : ''}
+    ${win && doneG.length ? h`<div class="hb-more">${hidN > 0 || HB.showAll ? h`<button class="btn sm" data-act="hbMore">${HB.showAll ? t('show_less') : t('show_more') + ' (' + hidN + ')'}</button>` : ''}${doneG.length ? h`<button class="btn sm" data-act="hbDoneG">✓ ${t('hb_done_today')} (${doneG.length}) ${HB.showDone ? '▴' : '▾'}</button>` : ''}</div>` : ''}
     <p class="muted small">${t('hb_grid_help')}</p></section>`
   : empty('habits', t('empty_habit_t'), t('empty_habit_s'), btn('hbNew', t('add_habit'), 'primary', {}, 'plus'))}`;
 }
@@ -7885,7 +7953,10 @@ ACT.hbGM = d => {
 ACT.hbMore = () => { HB.showAll = !HB.showAll; refresh(); };
 ACT.hbDoneG = () => { HB.showDone = !HB.showDone; refresh(); };
 /* phone window: today is the FIRST column (left); slide left to reach yesterday and older days */
-var VIEWS_AFTER_HB = () => { const w = document.getElementById('hgwrap'); if (w && HB.wFresh) { w.scrollLeft = 0; HB.wFresh = false; } };
+var VIEWS_AFTER_HB = () => { const w = document.getElementById('hgwrap'); if (w && HB.wFresh) { w.scrollLeft = 0; HB.wFresh = false; } hbFit(); };
+/* the table shows 5 habit rows; more rows scroll inside it (header, totals and the name column stay put) */
+function hbFit() { const w = document.getElementById('hgwrap'); if (!w) return; const tb = w.querySelector('tbody'), rows = tb ? tb.rows : []; if (rows.length <= 5) { w.style.maxHeight = ''; w.classList.remove('hg-scroll'); return; } const th = w.querySelector('thead').offsetHeight, tf = w.querySelector('tfoot').offsetHeight; let r5 = 0; for (let i = 0; i < 5; i++) r5 += rows[i].offsetHeight; const hr = w.querySelectorAll('thead tr'), fr = w.querySelectorAll('tfoot tr'), H = i => hr[i] ? hr[i].offsetHeight : 0, F = i => fr[i] ? fr[i].offsetHeight : 0; w.style.setProperty('--hg-h1', H(0) + 'px'); w.style.setProperty('--hg-h2', (H(0) + H(1)) + 'px'); w.style.setProperty('--hg-f1', F(2) + 'px'); w.style.setProperty('--hg-f2', (F(1) + F(2)) + 'px'); w.style.maxHeight = (th + tf + r5 + 2) + 'px'; w.classList.add('hg-scroll'); }
+addEventListener('resize', () => { try { hbFit(); } catch (e) { } });
 /* Tick = instant: the box flips at once, the DB write runs in the queue, and the (heavier) full re-render is merged so fast taps never pile up or freeze the page */
 let hbQ = Promise.resolve(), hbRT = 0;
 ACT.hbGT = d => {
@@ -7893,8 +7964,8 @@ ACT.hbGT = d => {
   if (b) { const on = b.getAttribute('aria-pressed') !== 'true'; const tr = b.closest('tr'); if (tr && !hbIsPc() && !HB.wEnd && ((on && !HB.showDone && d.d === todayStr()) || (!on && tr.dataset.g === 'd' && d.d === todayStr()))) tr.classList.add('hb-leave'); b.setAttribute('aria-pressed', on); b.parentElement.classList.toggle('done', on); b.innerHTML = on ? ic('check', 14) : ''; }
   hbQ = hbQ.then(() => toggleLog('habitLogs', d.id, d.d)).catch(() => { }).then(() => {
     clearTimeout(hbRT); hbRT = setTimeout(() => {
-      const w = document.getElementById('hgwrap'), sl = w ? w.scrollLeft : 0, st = window.scrollY;
-      refresh(); const w2 = document.getElementById('hgwrap'); if (w2) w2.scrollLeft = sl; window.scrollTo(0, st);
+      const w = document.getElementById('hgwrap'), sl = w ? w.scrollLeft : 0, sy = w ? w.scrollTop : 0, st = window.scrollY;
+      refresh(); const w2 = document.getElementById('hgwrap'); if (w2) { w2.scrollLeft = sl; w2.scrollTop = sy; } window.scrollTo(0, st);
     }, 220);
   });
 };
@@ -9475,19 +9546,18 @@ VIEWS.hub = { render() {
 ACT.crOpen = () => { CR.tab = 'dashboard'; };
 
 /* ---------- Shortcut menu (three-dot) ---------- */
-ACT.menuGo = d => { closeModal(); if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') FIT.tab = d.tab; if (curRoute() === d.r) refresh(); else go(d.r); };
+ACT.menuGo = d => { closeModal(); if (d.r === 'studies' && d.tab) ST.tab = d.tab; if (d.r === 'notes' && d.tab) NS.tab = d.tab; if (d.r === 'settings' && d.tab) { SET.tab = d.tab; SET.acc = ''; SET.keepAt = Date.now(); } if (d.r === 'creator') CR.tab = d.tab || 'dashboard'; if (d.tab && d.r === 'finance') FS.tab = d.tab; if (d.tab && d.r === 'fitness') FIT.tab = d.tab; if (curRoute() === d.r) refresh(); else go(d.r); };
 ACT.openMenu = () => {
   const item = (r, i, label, tab) => h`<button class="more-item sc" style="--hue:var(--accent)" data-act="menuGo" data-r="${r}" ${tab ? raw(`data-tab="${tab}"`) : ''}><span class="mi-ico">${ic(i, 24)}</span><span class="mi-t">${label}</span></button>`;
   const grp = (title, items) => h`<div class="sc-h">${title}</div><div class="moregrid sc-grid">${items}</div>`;
   openModal(t('shortcuts'), h`<button class="studio-tile" data-act="menuGo" data-r="creator" data-tab="dashboard"><span class="st-ic">${ic('video', 26)}</span><span class="st-t"><b>${t('nav_creator')}</b><small>${t('studio_tile_sub')}</small></span>${ic('right', 20)}</button>
   ${S.groupApps ? NAV_GROUPS.map(([gk, , ks]) => grp(t(gk), h`${ks.map(k => item(k, NAV_ICON(k), t('nav_' + k)))}`)) : grp(t('sc_apps'), h`${item('finance', 'wallet', t('nav_finance'))}${item('health', 'heartpulse', t('nav_health'))}${item('fitness', 'fitness', t('nav_fitness'))}${item('habits', 'habits', t('nav_habits'))}${item('purchases', 'cart', t('nav_purchases'))}${item('freelance', 'briefcase', t('nav_freelance'))}${item('studies', 'book', t('nav_studies'))}${item('notes', 'notes', t('nav_notes'))}${item('goals', 'target', t('nav_goals'))}${item('hub', 'grid', t('all_dashboards'))}`)}
-  ${grp(t('sc_tools'), h`${item('fitness', 'timer', t('timer'), 'timer')}${item('finance', 'calc', t('calculator'), 'calc')}${item('creator', 'chart', t('analytics'), 'audience')}${S.groupApps ? item('hub', 'grid', t('all_dashboards')) : ''}`)}
-  ${grp(t('sc_more'), h`${item('data', 'data', t('nav_data'))}${item('settings', 'settings', t('nav_settings'))}${item('whatsnew', 'sparkle', t('wn_title'))}`)}`); $('#modal .modal')?.classList.add('more-sheet');
+  ${grp(t('sc_more'), h`<button class="more-item sc" style="--hue:var(--accent)" data-act="toolsOpen"><span class="mi-ico">${ic('wrench', 24)}</span><span class="mi-t">${t('sc_tools')}</span></button>${item('data', 'data', t('nav_data'))}${item('settings', 'settings', t('nav_settings'))}${item('whatsnew', 'sparkle', t('wn_title'))}`)}`); $('#modal .modal')?.classList.add('more-sheet');
 };
 
 /* 17b-studies.js */
 /* ================= STUDIES: subjects (by category), study timer, notes per subject, study log ================= */
-const ST = { tab: 'overview', sub: '', grp: '', nsub: '', q: '', mode: 'pomo', phase: 'focus', focus: 25, brk: 5, run: false, endAt: 0, left: 25 * 60000, total: 25 * 60000, sw: 0, swStart: 0 };
+const ST = { tab: 'focus', sub: '', grp: '', nsub: '', q: '', mode: 'pomo', phase: 'focus', focus: 25, brk: 5, run: false, endAt: 0, left: 25 * 60000, total: 25 * 60000, sw: 0, swStart: 0 };
 const ST_GROUPS = ['school', 'college', 'exam', 'skill', 'language', 'other'];
 const ST_COLORS = [['#3b82f6', '🔵'], ['#22c55e', '🟢'], ['#f59e0b', '🟠'], ['#ef4466', '🔴'], ['#a855f7', '🟣'], ['#14b8a6', '🩵'], ['#eab308', '🟡'], ['#ec4899', '🌸']];
 const stFmtMin = m => { m = Math.round(m || 0); return m >= 60 ? Math.floor(m / 60) + 'h ' + (m % 60 ? pad(m % 60) + 'm' : '') : m + 'm'; };
@@ -9617,8 +9687,8 @@ function stNotesTab() {
 }
 VIEWS.studies = {
   render() {
-    const items = [['overview', t('overview')], ['timer', t('st_timer')], ['subjects', t('st_subjects')], ['notes', t('nav_notes')]];
-    return h`${pageHead(t('nav_studies'))}${tabs(items, ST.tab, 'stTab')}${ST.tab === 'timer' ? stTimerTab() : ST.tab === 'subjects' ? stSubjectsTab() : ST.tab === 'notes' ? stNotesTab() : stOverview()}`;
+    const items = [['focus', vt('Focus', 'Focus')], ['listen', vt('Listen', 'கேள்')], ['fstats', vt('Analytics', 'Analytics')], ['overview', t('overview')], ['timer', t('st_timer')], ['subjects', t('st_subjects')], ['notes', t('nav_notes')]];
+    return h`${pageHead(t('nav_studies'))}${tabs(items, ST.tab, 'stTab')}${ST.tab === 'focus' ? fmTimer() : ST.tab === 'listen' ? flTab() : ST.tab === 'fstats' ? fmStats() : ST.tab === 'timer' ? stTimerTab() : ST.tab === 'subjects' ? stSubjectsTab() : ST.tab === 'notes' ? stNotesTab() : stOverview()}`;
   },
 };
 ACT.stTab = d => { ST.tab = d.v; refresh(); };
@@ -10344,21 +10414,215 @@ function goalsHomeCard() {
     <div class="muted small">${t('gl_active_n', { n: act.length })}${att ? ' · ' + t('gl_attn_n', { n: att }) : ''}</div>${GF.goal ? h`<div class="muted small">${ic('clock', 12)} ${t('gl_focusing')}: <b class="gf-disp">${gfClock(gfShown())}</b></div>` : ''}`);
 }
 
+/* 17e-focusmode.js */
+/* ================= FOCUS (the old Studies app, now Focus; also in Tools): pick what you are working on, run a focus timer (optional break), see time per activity ================= */
+const FM_DEF = [['study', '📚', 'Study', 'படிப்பு'], ['work', '💼', 'Work', 'வேலை'], ['edit', '🎬', 'Video editing', 'வீடியோ எடிட்டிங்'], ['draw', '🎨', 'Drawing', 'ட்ராயிங்'], ['read', '📖', 'Reading', 'வாசிப்பு'], ['code', '💻', 'Coding', 'கோடிங்'], ['write', '✍️', 'Writing', 'எழுத்து'], ['podcast', '🎧', 'Podcast', 'Podcast'], ['learn', '💡', 'Digital learning', 'Digital learning'], ['skill', '🚀', 'Skills', 'Skills'], ['fit', '🏋️', 'Exercise', 'உடற்பயிற்சி']];
+const FM_EMO = ['🎯', '📚', '💼', '🎬', '🎨', '📖', '💻', '✍️', '🏋️', '🎵', '🎸', '📷', '🧘', '🧠', '🔬', '🧪', '📐', '🛠️', '🍳', '🌱', '📝', '🎮', '📈', '🗣️', '🧹', '🚴', '🏃', '🎓', '🕌', '🙏', '📞', '🧵'];
+const fmActs = () => [...FM_DEF.map(([k, e, en, ta]) => ({ k, e, n: vt(en, ta), def: 1 })), ...(S.fmActs || []).map(a => ({ k: a.k, e: a.e, n: a.n }))];
+const fmAct = k => fmActs().find(a => a.k === k) || { k, e: '🎯', n: k };
+const FM = { act: 'study', mode: 'pomo', focus: 25, brk: 5, useBrk: true, phase: 'focus', run: false, endAt: 0, left: 25 * 60000, total: 25 * 60000, sw: 0, swStart: 0, view: 'timer', rng: 'week' };
+const fmLeft = () => FM.run ? Math.max(0, FM.endAt - Date.now()) : FM.left;
+const fmSw = () => FM.run ? FM.sw + Date.now() - FM.swStart : FM.sw;
+const fmFmt = (ms, up) => { const s = up ? Math.floor(ms / 1000) : Math.ceil(ms / 1000), hh = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (hh ? hh + ':' + pad(m) : pad(m)) + ':' + pad(s % 60); };
+const fmMin = m => { m = Math.round(m || 0); return m >= 60 ? Math.floor(m / 60) + 'h' + (m % 60 ? ' ' + pad(m % 60) + 'm' : '') : m + 'm'; };
+const fmRows = (a, b) => (S.fmLog || []).filter(x => x.d >= a && x.d <= b);
+function fmPaint() {
+  const el = $('#fm-disp'); if (!el) return; const sw = FM.mode === 'sw', ms = sw ? fmSw() : fmLeft();
+  el.textContent = fmFmt(ms, sw); const b = $('#fm-bar'); if (b) b.style.width = (sw ? 100 : FM.total ? 100 * (1 - ms / FM.total) : 0) + '%';
+}
+function fmReset() { FM.run = false; FM.total = (FM.phase === 'focus' ? FM.focus : FM.brk) * 60000; FM.left = FM.total; }
+async function fmLog(a, m) {
+  m = Math.round(m); if (m < 1) return false;
+  await saveS({ fmLog: [...(S.fmLog || []), { id: uid(), d: todayStr(), a, m, at: Date.now() }] });
+  if (a === 'study') { try { await stLog('', m, '', todayStr()); } catch (e) { } }   /* study time also counts in Studies */
+  return true;
+}
+async function fmFinish() {
+  FM.run = false; const nm = fmAct(FM.act);
+  if (FM.phase === 'focus') {
+    await fmLog(FM.act, FM.focus); sound('alert', true); celebrate(false);
+    toast(vt(`${nm.e} ${nm.n}: ${FM.focus} min done!`, `${nm.e} ${nm.n}: ${FM.focus} நிமிடம் முடிஞ்சது!`), 'ok', 5000); try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) { }
+    try { notify(t('app_name'), vt('Focus session done', 'Focus session முடிஞ்சது'), 'study'); } catch (e) { }
+    FM.phase = FM.useBrk ? 'break' : 'focus';
+  } else { FM.phase = 'focus'; sound('alert', true); toast(vt('Break over. Ready to focus?', 'Break முடிஞ்சது. Focus பண்ணலாமா?'), 'ok', 4000); }
+  fmReset(); if (curRoute() === 'focusmode') refresh();
+}
+setInterval(() => { if (!FM.run) return; if (FM.mode === 'sw') return fmPaint(); if (fmLeft() > 0) return fmPaint(); fmFinish(); }, 500);
+ACT.fmRng = d => { FM.rng = d.v; refresh(); };
+ACT.fmPick = d => { if (FM.run) return toast(vt('Stop the timer first', 'முதல்ல timer-ஐ நிறுத்து'), 'warn'); FM.act = d.k; refresh(); };
+ACT.fmMode = d => { if (FM.run) return; FM.mode = d.v; FM.sw = 0; FM.phase = 'focus'; fmReset(); refresh(); };
+ACT.fmGo = () => {
+  if (FM.run) { if (FM.mode === 'sw') FM.sw = fmSw(); else FM.left = fmLeft(); FM.run = false; }
+  else { if (FM.mode === 'sw') FM.swStart = Date.now(); else { if (FM.left <= 0) fmReset(); FM.endAt = Date.now() + FM.left; } FM.run = true; sound('click', true); }
+  refresh();
+};
+ACT.fmReset = () => { FM.sw = 0; FM.phase = 'focus'; fmReset(); refresh(); };
+CHG.fmBrkChk = () => { if (FM.run) return; FM.useBrk = !FM.useBrk; if (!FM.useBrk) FM.phase = 'focus'; fmReset(); refresh(); };
+ACT.fmSkipBrk = () => { FM.phase = 'focus'; fmReset(); refresh(); };
+ACT.fmSave = async () => {
+  const mins = FM.mode === 'sw' ? Math.floor(fmSw() / 60000) : FM.phase === 'focus' ? Math.floor((FM.total - fmLeft()) / 60000) : 0;
+  if (mins < 1) return toast(vt('Too short to save (under 1 minute)', '1 நிமிஷத்துக்கு குறைவு, save ஆகாது'), 'warn');
+  await fmLog(FM.act, mins); toast(vt(`Saved ${fmMin(mins)}`, `${fmMin(mins)} save ஆச்சு`), 'ok'); sound('success'); FM.sw = 0; FM.phase = 'focus'; fmReset(); refresh();
+};
+CHG.fmFocus = v => { FM.focus = clamp(Math.round(+v) || 25, 1, 240); if (!FM.run && FM.phase === 'focus') fmReset(); refresh(); };
+CHG.fmBrk = v => { FM.brk = clamp(Math.round(+v) || 5, 1, 60); if (!FM.run && FM.phase === 'break') fmReset(); refresh(); };
+ACT.fmNewAct = () => openForm({
+  title: vt('New focus activity', 'புது Focus activity'), values: { e: '🎯' },
+  fields: [{ name: 'n', label: vt('Name', 'பெயர்'), type: 'text', required: true, ph: vt('e.g. Guitar practice', 'உ.தா. Guitar practice') }, { name: 'e', label: vt('Emoji', 'Emoji'), type: 'select', options: FM_EMO.map(x => [x, x]) }],
+  onSave: async v => { const n = String(v.n || '').trim().slice(0, 24); if (!n) return; const k = 'c' + Date.now().toString(36); await saveS({ fmActs: [...(S.fmActs || []), { k, e: v.e || '🎯', n }] }); FM.act = k; sound('success'); },
+});
+ACT.fmDelAct = async d => { if (await confirmDialog({ title: vt('Remove activity?', 'Activity நீக்கணுமா?'), msg: vt('Past sessions stay in your history.', 'பழைய sessions history-ல இருக்கும்.'), ok: t('delete'), danger: true })) { await saveS({ fmActs: (S.fmActs || []).filter(a => a.k !== d.k) }); if (FM.act === d.k) FM.act = 'study'; refresh(); } };
+ACT.fmDelLog = async d => { if (await confirmDialog({ title: t('delete_q'), msg: t('delete_msg'), ok: t('delete'), danger: true })) { await saveS({ fmLog: (S.fmLog || []).filter(x => x.id !== d.id) }); refresh(); } };
+function fmTimer() {
+  const sw = FM.mode === 'sw', ms = sw ? fmSw() : fmLeft(), a = fmAct(FM.act), brk = !sw && FM.phase === 'break', td = todayStr(), tm = sum(fmRows(td, td), x => x.m);
+  const custom = S.fmActs || [];
+  return h`<section class="card"><div class="ch"><h3>${ic('target', 18)} ${vt('What are you focusing on?', 'எதுல focus பண்ற?')}</h3></div>
+  <div class="chips fm-acts">${fmActs().map(x => h`<button class="chip ${x.k === FM.act ? 'on' : ''}" data-act="fmPick" data-k="${x.k}" aria-pressed="${String(x.k === FM.act)}"><span class="fm-e">${x.e}</span> ${x.n}</button>`)}<button class="chip" data-act="fmNewAct">${ic('plus', 13)} ${vt('Add', 'சேர்')}</button></div>
+  ${custom.length ? h`<div class="muted small fm-cust">${custom.map(c => h`<span class="fm-cc">${c.e} ${c.n} <button class="linkish" data-act="fmDelAct" data-k="${c.k}" aria-label="${t('delete')}">✕</button></span>`)}</div>` : ''}</section>
+  <section class="card tmcard fm-card ${brk ? 'fm-break' : ''}"><div class="ch"><h3>${a.e} ${brk ? vt('Break', 'Break') : a.n}</h3>${seg([['pomo', vt('Timer', 'Timer')], ['sw', t('tm_stopwatch')]], FM.mode, 'fmMode')}</div>
+  <div class="center"><div class="big" id="fm-disp" style="font-size:3.4rem;font-variant-numeric:tabular-nums">${fmFmt(ms, sw)}</div><div class="muted small">${sw ? t('tm_stopwatch') : brk ? vt('Break time', 'Break நேரம்') : vt('Focus', 'Focus')} · ${vt('Today', 'இன்னைக்கு')}: <b>${fmMin(tm)}</b></div></div>
+  <div class="prog" style="margin:10px 0"><i id="fm-bar" style="width:${sw ? 100 : FM.total ? 100 * (1 - ms / FM.total) : 0}%"></i></div>
+  <div class="row center"><button class="btn primary big-btn" data-act="fmGo" data-nosound="1">${ic(FM.run ? 'pause' : 'play', 18)} ${FM.run ? t('tm_pause') : t('tm_start')}</button>${!FM.run && (sw ? FM.sw > 0 : FM.left < FM.total) ? h`<button class="btn" data-act="fmReset">${t('tm_reset')}</button>` : ''}${brk && !FM.run ? h`<button class="btn" data-act="fmSkipBrk">${vt('Skip break', 'Break வேண்டாம்')}</button>` : ''}${(sw ? FM.sw > 0 || FM.run : FM.phase === 'focus' && FM.left < FM.total) ? h`<button class="btn" data-act="fmSave">${ic('check', 16)} ${vt('Save time', 'Time save')}</button>` : ''}</div>
+  ${sw ? '' : h`<div class="fgrid" style="margin-top:14px"><label class="field"><span class="lbl">${vt('Focus (min)', 'Focus (நிமிடம்)')}</span><input type="number" min="1" max="240" value="${FM.focus}" data-change="fmFocus" ${FM.run ? 'disabled' : ''}></label>
+    <label class="field"><span class="lbl">${vt('Break (min)', 'Break (நிமிடம்)')}</span><input type="number" min="1" max="60" value="${FM.brk}" data-change="fmBrk" ${FM.run || !FM.useBrk ? 'disabled' : ''}></label></div>
+    <label class="row" style="margin-top:10px;gap:8px;align-items:center"><input type="checkbox" ${FM.useBrk ? 'checked' : ''} ${FM.run ? 'disabled' : ''} data-change="fmBrkChk"> <span>${vt('Add a break after each focus session', 'ஒவ்வொரு focus-க்கும் அப்புறம் break சேர்')}</span></label>`}</section>`;
+}
+function fmStats() {
+  const td = todayStr(), n = { today: 1, week: 7, month: 30, all: 0 }[FM.rng], rows = n ? fmRows(addDays(td, -(n - 1)), td) : (S.fmLog || []), tot = sum(rows, x => x.m), by = {}; rows.forEach(x => { by[x.a] = (by[x.a] || 0) + x.m; });
+  const list = Object.entries(by).sort((a, b) => b[1] - a[1]), mx = list.length ? list[0][1] : 1, days = new Set(rows.map(x => x.d)).size;
+  const dn = FM.rng === 'month' || FM.rng === 'all' ? 30 : 7, ds = Array.from({ length: dn }, (_, i) => addDays(td, -(dn - 1 - i)));
+  const recent = (S.fmLog || []).slice().sort(byDesc(x => x.at || 0)).slice(0, 8);
+  return h`<div class="seg-row">${seg([['today', t('today')], ['week', vt('Week', 'வாரம்')], ['month', vt('Month', 'மாதம்')], ['all', vt('All', 'எல்லாம்')]], FM.rng, 'fmRng')}</div>
+  <div class="grid stats">${statCard(vt('Total focus', 'மொத்த focus'), fmMin(tot), vt(`${rows.length} sessions`, `${rows.length} sessions`), 'acc')}${statCard(vt('Active days', 'Active நாட்கள்'), String(days), '')}${statCard(vt('Daily average', 'தினசரி சராசரி'), fmMin(days ? tot / days : 0), '')}</div>
+  <section class="card"><div class="ch"><h3>${ic('chart', 18)} ${vt('Time by activity', 'Activity வாரியா நேரம்')}</h3></div>
+  ${list.length ? h`<div class="fm-bars">${list.map(([k, m]) => { const a = fmAct(k); return h`<div class="fm-bar-r"><span class="fm-bl">${a.e} ${a.n}</span><span class="fm-bt"><i style="width:${Math.max(3, Math.round(m / mx * 100))}%"></i></span><b>${fmMin(m)}</b><small class="muted">${tot ? Math.round(m / tot * 100) : 0}%</small></div>`; })}</div>` : h`<p class="muted">${vt('No focus time yet. Start the timer on the Timer tab.', 'இன்னும் focus நேரம் இல்ல. Timer tab-ல start பண்ணு.')}</p>`}</section>
+  <section class="card"><div class="ch"><h3>${ic('trendup', 18)} ${vt('Daily focus (minutes)', 'தினசரி focus (நிமிடம்)')}</h3></div>${barChart({ labels: ds.map(d => dn > 7 ? String(pd(d).getDate()) : dowShort(dow(d))), series: [{ name: t('minutes'), color: 'var(--accent)', vals: ds.map(d => sum((S.fmLog || []).filter(x => x.d === d), x => x.m)) }], height: 190 })}</section>
+  ${recent.length ? h`<section class="card"><div class="ch"><h3>${ic('clock', 18)} ${vt('Recent sessions', 'சமீபத்திய sessions')}</h3></div><div class="list compact">${recent.map(x => { const a = fmAct(x.a); return h`<div class="row-item static"><span class="rmain"><b>${a.e} ${a.n}</b><small>${fmtDate(x.d, { day: 'numeric', month: 'short' })}</small></span><b>${fmMin(x.m)}</b><button class="ab" data-act="fmDelLog" data-id="${x.id}" aria-label="${t('delete')}">${ic('trash', 16)}</button></div>`; })}</div></section>` : ''}`;
+}
+VIEWS.focusmode = { render() { ST.tab = 'focus'; setTimeout(() => go('studies'), 0); return ''; } };   /* old link: the Focus tools live in the Focus app */
+ACT.fmOpen = d => { ST.tab = d.tab === 'fstats' ? 'fstats' : 'focus'; go('studies'); };
+
+/* 17f-focus-listen.js */
+/* ================= Focus → Listen: your own podcasts / lessons (MP3 or video files). Playing starts the timer, pausing or leaving stops it,
+   and the listened minutes go into Focus Analytics under the chosen activity (default: Podcast). Files stay on this device (like the workout music). ================= */
+const LSN = { audio: null, cur: null, playing: false, ms: 0, t0: 0, url: null, rate: 1 };
+const flEps = () => S.fmEps || [];
+const flAct = () => { const k = S.fmListenAct || 'podcast'; return fmActs().some(a => a.k === k) ? k : 'podcast'; };
+const flMs = () => LSN.ms + (LSN.playing ? Date.now() - LSN.t0 : 0);
+const flFmt = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 60)) + ':' + pad(s % 60); };
+const flIsVideo = f => /^video\//.test(f.type) || /\.(mp4|m4v|webm|mkv|mov)$/i.test(f.name);
+function flEl() {
+  if (LSN.audio) return LSN.audio; const a = new Audio(); a.preload = 'metadata';
+  a.addEventListener('play', () => { LSN.playing = true; LSN.t0 = Date.now(); flPauseOthers(); flPaint(true); });
+  a.addEventListener('pause', () => { flStop(false); });
+  a.addEventListener('ended', () => { flStop(false); });
+  a.addEventListener('timeupdate', () => flPaint(false));
+  LSN.audio = a; return a;
+}
+function flPauseOthers() { try { if (MP.playing && MP.audio) MP.audio.pause(); } catch (e) { } try { if (Music.playing) Music.pause(); } catch (e) { } }
+/* add the time listened so far to Focus Analytics; final = also count the last partial minute (30 s+) */
+async function flCommit(final) {
+  const m = final ? Math.round(LSN.ms / 60000) : Math.floor(LSN.ms / 60000);
+  if (m >= 1) { LSN.ms -= m * 60000; await fmLog(flAct(), m); } if (final) LSN.ms = 0;
+}
+function flStop(pauseEl) {
+  if (LSN.playing) { LSN.ms += Date.now() - LSN.t0; LSN.playing = false; }
+  if (pauseEl && LSN.audio && !LSN.audio.paused) LSN.audio.pause();
+  flCommit(true).then(() => flPaint(true));
+}
+async function flPlay(id) {
+  await musicInit(); const ep = flEps().find(x => x.id === id); if (!ep) return; const a = flEl();
+  if (LSN.cur === id && a.src) { if (a.paused) { try { await a.play(); } catch (e) { } } else a.pause(); return; }
+  if (LSN.playing) flStop(true);
+  const blob = await mpLoadBlob(id); if (!blob) return toast(vt('File missing on this device. Add it again.', 'இந்த device-ல file இல்ல. திரும்ப சேர்.'), 'warn', 4500);
+  if (LSN.url) { try { URL.revokeObjectURL(LSN.url); } catch (e) { } } LSN.url = URL.createObjectURL(blob); LSN.cur = id; a.src = LSN.url; a.playbackRate = LSN.rate;
+  try { await a.play(); } catch (e) { toast(vt('Tap play again', 'Play-ஐ திரும்ப அழுத்து'), 'warn'); }
+  try { if ('mediaSession' in navigator) { navigator.mediaSession.metadata = new MediaMetadata({ title: ep.name, artist: vt('Focus · Listen', 'Focus · Listen') }); navigator.mediaSession.setActionHandler('play', () => flPlay(id)); navigator.mediaSession.setActionHandler('pause', () => flEl().pause()); } } catch (e) { }
+  if (curRoute() === 'studies') refresh();
+}
+function flPaint(full) {
+  if (full) { if (curRoute() === 'studies' && ST.tab === 'listen') { const sy = window.scrollY; refresh(); window.scrollTo(0, sy); } return; }
+  const a = LSN.audio; if (!a) return; const T = $('#fl-time'); if (T) T.textContent = flFmt(flMs());
+  const cur = $('#fl-cur'), sk = $('#fl-seek'); if (cur) cur.textContent = flFmt(a.currentTime * 1000); if (sk && !LSN.seeking) { sk.max = Math.max(1, Math.floor(a.duration || 1)); sk.value = Math.floor(a.currentTime || 0); }
+}
+setInterval(() => {
+  if (!LSN.playing) return; flPaint(false);
+  if (!(curRoute() === 'studies' && ST.tab === 'listen')) flStop(true);   /* left the Listen page (back, other tab) -> stop and save */
+  else if (Math.floor(flMs() / 60000) >= 1 && LSN.ms + (Date.now() - LSN.t0) >= 60000) { LSN.ms += Date.now() - LSN.t0; LSN.t0 = Date.now(); flCommit(false); }
+}, 1000);
+addEventListener('pagehide', () => { if (LSN.playing) flStop(true); });
+function flThumb(file) {
+  return new Promise(res => {
+    const v = document.createElement('video'), u = URL.createObjectURL(file); let done = false; const fin = x => { if (done) return; done = true; try { URL.revokeObjectURL(u); } catch (e) { } res(x); };
+    v.muted = true; v.preload = 'metadata'; v.src = u; v.playsInline = true; setTimeout(() => fin(''), 6000);
+    v.onloadeddata = () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch (e) { fin(''); } };
+    v.onseeked = () => { try { const c = document.createElement('canvas'), w = 240, r = (v.videoHeight || 9) / (v.videoWidth || 16); c.width = w; c.height = Math.round(w * r); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); fin(c.toDataURL('image/jpeg', .6)); } catch (e) { fin(''); } };
+    v.onerror = () => fin('');
+  });
+}
+CHG.flAdd = async (v, el) => {
+  await musicInit(); const files = [...(el.files || [])].filter(f => isAudioFile(f) || flIsVideo(f)); el.value = '';
+  if (!files.length) return toast(vt('Choose MP3 or video files', 'MP3 அல்லது video files தேர்ந்தெடு'), 'warn');
+  toast(vt(`Adding ${files.length}…`, `${files.length} சேர்க்கிறேன்…`)); const eps = [...flEps()];
+  for (const f of files) {
+    const id = uid(), vid = flIsVideo(f), dur = Math.round(await audioDuration(f)), thumb = vid ? await flThumb(f) : '';
+    let stored = false; try { if (MP.storeOk) { await AUDB.put(id, f); MP.have.add(id); stored = true; } } catch (e) { }
+    if (!stored) MP.mem.set(id, f);
+    eps.unshift({ id, name: f.name.replace(/\.[a-z0-9]{2,5}$/i, ''), dur, thumb, video: vid, size: f.size, at: Date.now() });
+  }
+  await saveS({ fmEps: eps }); toast(vt(`${files.length} added`, `${files.length} சேர்ந்தது`), 'ok'); refresh();
+};
+ACT.flPlay = d => flPlay(d.id);
+ACT.flSkip = d => { const a = flEl(); if (a.src) a.currentTime = clamp((a.currentTime || 0) + +d.v, 0, a.duration || 1e9); };
+ACT.flRate = () => { const r = [1, 1.25, 1.5, 2, 0.75], i = (r.indexOf(LSN.rate) + 1) % r.length; LSN.rate = r[i]; if (LSN.audio) LSN.audio.playbackRate = LSN.rate; refresh(); };
+INP.flSeek = v => { LSN.seeking = true; const c = $('#fl-cur'); if (c) c.textContent = flFmt(+v * 1000); clearTimeout(LSN._sk); LSN._sk = setTimeout(() => { if (LSN.audio) LSN.audio.currentTime = +v; LSN.seeking = false; }, 200); };
+CHG.flAct = async v => { await saveS({ fmListenAct: v }); refresh(); };
+ACT.flDel = async d => {
+  const ep = flEps().find(x => x.id === d.id); if (!ep || !(await confirmDialog({ title: vt('Remove this episode?', 'இந்த episode நீக்கணுமா?'), msg: ep.name, ok: t('remove') }))) return;
+  if (LSN.cur === d.id) { flStop(true); LSN.cur = null; if (LSN.audio) LSN.audio.removeAttribute('src'); }
+  try { await AUDB.del(d.id); } catch (e) { } MP.have.delete(d.id); MP.mem.delete(d.id); await saveS({ fmEps: flEps().filter(x => x.id !== d.id) }); refresh();
+};
+ACT.flNote = async () => {
+  const el = $('#fl-note'), tx = el ? el.value.trim() : ''; if (!tx) return toast(vt('Write what you learned first', 'முதல்ல என்ன கத்துக்கிட்டன்னு எழுது'), 'warn');
+  const ep = flEps().find(x => x.id === LSN.cur); await saveS({ fmNotes: [{ id: uid(), d: todayStr(), a: flAct(), ep: ep ? ep.name : '', tx: tx.slice(0, 1000), at: Date.now() }, ...(S.fmNotes || [])] }); sound('success'); refresh();
+};
+ACT.flNoteDel = async d => { await saveS({ fmNotes: (S.fmNotes || []).filter(x => x.id !== d.id) }); refresh(); };
+ACT.flNoteShare = async d => {
+  const n = (S.fmNotes || []).find(x => x.id === d.id); if (!n) return; const a = fmAct(n.a), txt = `${a.e} ${n.ep ? n.ep + '\n' : ''}${n.tx}`;
+  try { if (navigator.share) return await navigator.share({ text: txt }); } catch (e) { return; }
+  try { await navigator.clipboard.writeText(txt); toast(t('copied') || 'Copied', 'ok'); } catch (e) { }
+};
+function flTab() {
+  const eps = flEps(), cur = eps.find(x => x.id === LSN.cur), a = fmAct(flAct()), notes = S.fmNotes || [], td = todayStr(), todayM = sum(fmRows(td, td).filter(x => x.a === flAct()), x => x.m);
+  return h`<section class="card"><div class="ch"><h3>${ic('music', 18)} ${vt('Listen & learn', 'கேள் & கத்துக்கோ')}</h3><label class="btn sm" style="cursor:pointer">${ic('plus', 14)} ${vt('Add files', 'Files சேர்')}<input type="file" accept="audio/*,video/*,.mp3,.m4a,.mp4,.webm" multiple hidden data-change="flAdd"></label></div>
+  <label class="field"><span class="lbl">${vt('Count listening time as', 'கேட்கும் நேரத்தை எதுல சேர்க்கணும்')}</span><select class="inp" data-change="flAct">${fmActs().map(x => h`<option value="${x.k}" ${x.k === flAct() ? 'selected' : ''}>${x.e} ${x.n}</option>`)}</select></label>
+  ${cur ? h`<div class="fl-now"><div class="fl-art">${cur.thumb ? h`<img src="${cur.thumb}" alt="">` : ic('music', 34)}</div><div class="fl-meta"><b>${cur.name}</b><div class="fl-clock ${LSN.playing ? 'on' : ''}">${LSN.playing ? '● ' : ''}${vt('Listening', 'கேட்ட நேரம்')} <span id="fl-time">${flFmt(flMs())}</span></div><small class="muted">${a.e} ${a.n} · ${vt('Today', 'இன்று')}: ${fmMin(todayM)}</small></div></div>
+  <div class="fl-seek"><span id="fl-cur" class="muted small">${flFmt(((LSN.audio && LSN.audio.currentTime) || 0) * 1000)}</span><input type="range" id="fl-seek" min="0" max="${Math.max(1, Math.floor((LSN.audio && LSN.audio.duration) || cur.dur || 1))}" value="${Math.floor((LSN.audio && LSN.audio.currentTime) || 0)}" data-input="flSeek"><span class="muted small">${flFmt((cur.dur || 0) * 1000)}</span></div>
+  <div class="row center"><button class="btn" data-act="flSkip" data-v="-15" aria-label="-15s">${ic('prev', 16)} 15</button><button class="btn primary big-btn" data-act="flPlay" data-id="${cur.id}" data-nosound="1">${ic(LSN.playing ? 'pause' : 'play', 20)} ${LSN.playing ? t('tm_pause') : t('tm_start')}</button><button class="btn" data-act="flSkip" data-v="15" aria-label="+15s">15 ${ic('next', 16)}</button><button class="btn" data-act="flRate">${LSN.rate}x</button></div>
+  <p class="muted small center" style="margin-top:8px">${vt('The timer runs only while it plays. Pausing or leaving this page stops it and saves the time.', 'Play ஆகும்போது மட்டும் timer ஓடும். Pause அல்லது இந்த page-ஐ விட்டு போனா நிற்கும், நேரம் save ஆகும்.')}</p>` : ''}</section>
+  <section class="card"><div class="ch"><h3>${ic('notes', 18)} ${vt('Episodes', 'Episodes')}</h3><span class="muted small">${eps.length}</span></div>
+  ${eps.length ? h`<div class="fl-list">${eps.map(x => h`<div class="fl-ep ${x.id === LSN.cur ? 'on' : ''}"><button class="fl-th" data-act="flPlay" data-id="${x.id}" aria-label="${t('tm_start')}">${x.thumb ? h`<img src="${x.thumb}" alt="">` : ic('music', 22)}<span class="fl-pl">${ic(LSN.playing && x.id === LSN.cur ? 'pause' : 'play', 16)}</span></button><div class="fl-en"><b>${x.name}</b><small class="muted">${x.video ? '🎬 ' : '🎧 '}${mpDur(x.dur)}</small></div><button class="ab" data-act="flDel" data-id="${x.id}" aria-label="${t('delete')}">${ic('trash', 16)}</button></div>`)}</div>` : h`<p class="muted">${vt('Add your podcast MP3s or video files. Videos show a thumbnail and play as audio.', 'உன் podcast MP3 அல்லது video files-ஐ சேர். Video-க்கு thumbnail தெரியும், audio-ஆ play ஆகும்.')}</p>`}
+  ${eps.length ? h`<p class="muted small">${vt('Files are kept on this device only (not in the backup file).', 'Files இந்த device-ல மட்டும் இருக்கும் (backup file-ல வராது).')}</p>` : ''}</section>
+  <section class="card"><div class="ch"><h3>${ic('notes', 18)} ${vt('What I learned (optional)', 'என்ன கத்துக்கிட்டேன் (விருப்பம்)')}</h3></div>
+  <textarea class="inp" id="fl-note" rows="3" maxlength="1000" placeholder="${vt('One or two lines…', 'ஒன்னு ரெண்டு வரி…')}"></textarea><div class="row" style="margin-top:8px"><button class="btn primary" data-act="flNote">${ic('check', 16)} ${vt('Save note', 'Note save')}</button></div>
+  ${notes.length ? h`<div class="list compact" style="margin-top:10px">${notes.slice(0, 20).map(n => { const x = fmAct(n.a); return h`<div class="row-item static"><span class="rmain"><b>${x.e} ${n.ep || x.n}</b><small>${fmtDate(n.d, { day: 'numeric', month: 'short' })}</small><span class="fl-tx">${n.tx}</span></span><button class="ab" data-act="flNoteShare" data-id="${n.id}" aria-label="share">${ic('share', 16)}</button><button class="ab" data-act="flNoteDel" data-id="${n.id}" aria-label="${t('delete')}">${ic('trash', 16)}</button></div>`; })}</div>` : ''}</section>`;
+}
+
 /* 18-more.js */
 /* ================= MORE GRAPHS: Life score (Home), Habit insights, Purchase insights ================= */
 const hbOverall = d => { const hs = activeHabits(), r = rangeStats(hs, 'habitLogs', d, d), s = r.byDay[d]; return s && s.sched ? s.done / s.sched : -1; };
 
 function lifeScore() {
-  const td = todayStr(), hs = activeHabits(), hr = rangeStats(hs, 'habitLogs', td, td), hp = hr.byDay[td].sched ? Math.round(hr.byDay[td].done / hr.byDay[td].sched * 100) : null;
-  const wp = Math.round(clamp(waterToday() / (S.waterGoal || 8) * 100, 0, 100));
-  const ws = weekStart(td), wk = DB.all('workouts').filter(w => w.status === 'completed' && w.date >= ws && w.date <= addDays(ws, 6)).length, fp = Math.round(clamp(wk / (S.weekGoal || 3) * 100, 0, 100));
+  /* Real, live score from today's own data. A part only counts when it applies to you (no fake 0% for things you do not use). */
+  const td = todayStr(), hs = activeHabits(), hr = rangeStats(hs, 'habitLogs', td, td), hSched = hr.byDay[td].sched, hp = hSched ? Math.round(hr.byDay[td].done / hSched * 100) : null;
+  const wUsed = Object.values(S.water || {}).some(v => v > 0), wp = wUsed ? Math.round(clamp(waterToday() / (S.waterGoal || 8) * 100, 0, 100)) : null;
+  const ws = weekStart(td), fUsed = DB.all('workouts').some(w => w.status === 'completed') || DB.all('fitPlans').length > 0, wk = DB.all('workouts').filter(w => w.status === 'completed' && w.date >= ws && w.date <= addDays(ws, 6)).length, fp = fUsed ? Math.round(clamp(wk / (S.weekGoal || 3) * 100, 0, 100)) : null;
   let mt = 0, ms = 0; DB.all('medicines').forEach(m => medDaySlots(m, td).forEach(s => { ms++; if (s.state === 'taken') mt++; }));
   const mp = ms ? Math.round(mt / ms * 100) : null;
-  const items = [[t('nav_habits'), hp, 'habits'], [t('water'), wp, 'water'], [t('nav_fitness'), fp, 'fitness'], [t('medicines'), mp, 'health']].filter(x => x[1] != null);
-  const score = items.length ? Math.round(items.reduce((s, x) => s + x[1], 0) / items.length) : 0;
-  return h`<section class="card span lscard"><div class="ch"><h3>${ic('trophy', 18)} ${t('life_score')}</h3><span class="muted small">${t('ls_sub')}</span></div>
-  <div class="ls-row"><div class="ls-main">${ring(score, 112, pctColor(score))}<small class="muted">${t('life_score')}</small></div>
-  <div class="ls-grid">${items.map(([l, p, r]) => h`<button class="ls-i" data-act="go" data-r="${r}"><span>${ring(p, 54, pctColor(p))}</span><b>${l}</b></button>`)}</div></div></section>`;
+  const items = [[t('nav_habits'), hp, 'habits', hSched ? `${hr.byDay[td].done}/${hSched}` : ''], [t('water'), wp, 'water', wUsed ? `${waterToday()}/${S.waterGoal || 8}` : ''], [t('nav_fitness'), fp, 'fitness', fUsed ? `${wk}/${S.weekGoal || 3}` : ''], [t('medicines'), mp, 'health', ms ? `${mt}/${ms}` : '']].filter(x => x[1] != null);
+  const score = items.length ? Math.round(items.reduce((s, x) => s + x[1], 0) / items.length) : null;
+  return h`<section class="card span lscard cmp"><div class="cmp-h"><h3>${ic('trophy', 16)} ${t('life_score')}</h3><span class="muted small" title="${vt('Live: average of the parts that apply to you today', 'Live: இன்னைக்கு உனக்கு பொருந்தும் பகுதிகளின் சராசரி')}">${vt('Live · today', 'Live · இன்று')}</span></div>
+  ${score == null ? h`<p class="muted small" style="margin:4px 0 0">${vt('Nothing to score yet. Add a habit, medicine or workout plan.', 'Score பண்ண எதுவும் இல்ல. Habit, medicine, workout plan சேர்.')}</p>` : h`<div class="cmp-row">${ring(score, 66)}<div class="cmp-mini">${items.map(([l, p, r, f]) => h`<button class="cmp-i" data-act="go" data-r="${r}" title="${l}">${ring(p, 30)}<span><b>${l}</b>${f ? h`<small class="muted">${f}</small>` : ''}</span></button>`)}</div></div>`}</section>`;
 }
 
 /* ---------- Habits insights ---------- */
@@ -10394,6 +10658,50 @@ function purchaseInsights() {
   <section class="card"><div class="ch"><h3>${t('pur_nec')}</h3></div>${hbars(nec, v => v)}</section></div>
   <section class="card"><div class="ch"><h3>${ic('chart', 18)} ${t('pur_month')}</h3></div>${barChart({ labels: ms.map(m => monthLabel(m).slice(0, 3)), series: [{ name: t('spent'), color: 'var(--bad)', vals: mSpend }, { name: t('pur_saved'), color: 'var(--ok)', vals: mSave }], fmt: v => money(v) })}${legend([{ name: t('spent'), color: 'var(--bad)' }, { name: t('pur_saved'), color: 'var(--ok)' }])}</section>
   ${cats.length ? h`<section class="card"><div class="ch"><h3>${t('pur_cat')}</h3></div>${hbars(cats, money)}</section>` : ''}`;
+}
+
+/* 18b-home-tools.js */
+/* ================= Tools (button in the top bar, left of Settings) + Lifetime progress ================= */
+const TL_BASE = [  /* id, icon, [en, ta], route, tab */
+  ['focus', 'target', ['Focus Mode', 'Focus Mode'], 'studies', 'focus'], ['fstats', 'chart', ['Focus Analytics', 'Focus Analytics'], 'studies', 'fstats'],
+  ['timer', 'timer', ['Timer', 'டைமர்'], 'fitness', 'timer'], ['calc', 'calc', ['Calculator', 'கால்குலேட்டர்'], 'finance', 'calc'],
+  ['goals', 'trophy', ['Goals', 'இலக்குகள்'], 'goals', ''], ['themes', 'palette', ['Themes', 'Themes'], 'settings', 'appearance'],
+  ['links', 'link', ['Quick links', 'Quick links'], 'notes', 'links']];
+const TL_EXTRA = () => [['audience', 'chart', ['Creator analytics', 'Creator analytics'], 'creator', 'audience'], ['plan', 'check', ['Today Plan', 'இன்றைய திட்டம்'], 'plan', ''], ['hub', 'grid', [t('all_dashboards'), t('all_dashboards')], 'hub', ''], ['whatsnew', 'sparkle', [t('wn_title'), t('wn_title')], 'whatsnew', ''], ['data', 'data', [t('nav_data'), t('nav_data')], 'data', ''],
+  ...NAV.filter(n => !['home', 'settings', 'data', 'plan', 'goals'].includes(n[0])).map(n => ['app:' + n[0], n[1], [t('nav_' + n[0]), t('nav_' + n[0])], n[0], ''])];
+const tlAll = () => [...TL_BASE, ...TL_EXTRA()];
+const tlMine = () => (Array.isArray(S.myTools) ? S.myTools : []).map(id => tlAll().find(x => x[0] === id)).filter(Boolean).filter(x => !TL_BASE.some(b => b[0] === x[0]));
+const tlBtn = x => h`<button class="more-item sc" style="--hue:var(--accent)" data-act="menuGo" data-r="${x[3]}" ${x[4] ? raw(`data-tab="${x[4]}"`) : ''}><span class="mi-ico">${ic(x[1], 24)}</span><span class="mi-t">${vt(x[2][0], x[2][1])}</span></button>`;
+function toolsSheet() {
+  openModal(t('sc_tools'), h`<div class="moregrid sc-grid">${[...TL_BASE, ...tlMine()].map(tlBtn)}</div><div class="row center" style="margin-top:14px"><button class="btn" data-act="toolsMore">${ic('plus', 16)} ${vt('Add more tools', 'மேலும் tools சேர்')}</button></div>`); $('#modal .modal')?.classList.add('more-sheet');
+}
+ACT.toolsOpen = () => toolsSheet();
+function toolsPicker() {
+  const mine = new Set((S.myTools || [])), pool = TL_EXTRA();
+  openModal(vt('Add more tools', 'மேலும் tools சேர்'), h`<p class="muted small">${vt('Pick any feature to keep it in your Tools.', 'எந்த feature-ஐயும் Tools-ல வச்சுக்க தேர்ந்தெடு.')}</p>
+  <div class="ht-list">${pool.map(x => h`<div class="ht-ed ${mine.has(x[0]) ? 'on' : ''}"><button class="ht-tg" data-act="toolsTog" data-k="${x[0]}" aria-pressed="${String(mine.has(x[0]))}">${ic(mine.has(x[0]) ? 'check' : x[1], 18)}</button><span class="ht-n">${vt(x[2][0], x[2][1])}</span></div>`)}</div>
+  <div class="row center"><button class="btn primary" data-act="toolsOpen">${t('done')}</button></div>`);
+}
+ACT.toolsMore = () => toolsPicker();
+ACT.toolsTog = async d => { const m = new Set(S.myTools || []); m.has(d.k) ? m.delete(d.k) : m.add(d.k); await saveS({ myTools: [...m] }); const sc = $('#modal .modal-body, #modal .mb, #modal .modal')?.scrollTop; toolsPicker(); };
+
+/* ---------- Lifetime progress ---------- */
+function lifetimeStats() {
+  const hs = DB.all('habits'); let hd = 0, hm = 0, best = 0, cur = 0;
+  hs.forEach(x => { const s = schedStats(x, 'habitLogs'); hd += s.done; hm += s.missed; best = Math.max(best, s.best); cur = Math.max(cur, s.streak); });
+  const tasks = DB.all('goalTasks'), td = tasks.filter(x => x.status === 'done').length;
+  const hp = hd + hm ? Math.round(hd / (hd + hm) * 100) : null, tp = tasks.length ? Math.round(td / tasks.length * 100) : null;
+  const parts = [hp, tp].filter(v => v != null), score = parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : 0;
+  const wk = DB.all('workouts').filter(w => w.status === 'completed').length;
+  const focusMin = sum(S.fmLog || [], x => x.m) + sum(DB.all('studySessions'), x => x.minutes || 0) - sum((S.fmLog || []).filter(x => x.a === 'study'), x => x.m);
+  const first = hs.map(x => x.startDate).filter(Boolean).sort()[0];
+  return { hd, hm, hp, td, tn: tasks.length, tp, score, wk, focusMin, best, cur, days: first ? diffDays(first, todayStr()) + 1 : 0 };
+}
+function lifetimeCard() {
+  const L = lifetimeStats(), none = !L.hd && !L.hm && !L.tn;
+  const stat = (v, l) => h`<div class="lt-s"><b>${v}</b><small>${l}</small></div>`;
+  return h`<section class="card span lt-card cmp"><div class="cmp-h"><h3>${ic('trophy', 16)} ${vt('Lifetime progress', 'வாழ்நாள் முன்னேற்றம்')}</h3><span class="muted small" title="${vt('Average of habit completion % and task completion % over your whole history', 'முழு history-ல habit %, task % சராசரி')}">${L.days ? vt(`${L.days} days`, `${L.days} நாட்கள்`) : ''}</span></div>
+  ${none ? h`<p class="muted small" style="margin:4px 0 0">${vt('Complete habits and goal tasks to see your lifetime score.', 'Habits, goal tasks முடிச்சா lifetime score தெரியும்.')}</p>` : h`<div class="cmp-row">${ring(L.score, 66)}<div class="lt-grid">${stat(L.hd, vt('Habits done', 'முடிச்ச habits'))}${stat(L.hp == null ? '–' : L.hp + '%', vt('Habit rate', 'Habit rate'))}${stat(L.tn ? `${L.td}/${L.tn}` : '–', vt('Tasks', 'Tasks'))}${stat(L.best ? '🔥' + L.best : '–', vt('Best streak', 'Best streak'))}${stat(L.wk, vt('Workouts', 'Workouts'))}${stat(stFmtMin(L.focusMin), vt('Focus time', 'Focus நேரம்'))}</div></div>`}</section>`;
 }
 
 /* 19-meds.js */
@@ -10483,11 +10791,11 @@ function dashCard(route, title, icon, body, cls = '') {
   return h`<section class="card dc ${cls}"><button class="dch" data-act="go" data-r="${route}" aria-label="${title}"><span class="dci">${ic(icon, 18)}</span><h3>${title}</h3><span class="go">${ic('right', 16)}</span></button>${body}</section>`;
 }
 
-const DASH_SECTIONS = ['focus', 'plan', 'motivation', 'lifescore', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'studies', 'goals', 'missed', 'trends'];
-const DASH_LABEL = { focus: 'pri_focus_sec', plan: 'nav_plan', studies: 'nav_studies', goals: 'nav_goals', motivation: 'motivation', lifescore: 'life_score', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities', trends: 'home_trends' };
-const dashOrder = () => { const o = (S.dash && S.dash.order || []).filter(x => DASH_SECTIONS.includes(x)); DASH_SECTIONS.forEach(x => { if (!o.includes(x)) { if (x === 'focus') o.unshift(x); else if (x === 'plan') o.splice(o.includes('focus') ? 1 : 0, 0, x); else o.push(x); } }); return o; };
+const DASH_SECTIONS = ['focus', 'plan', 'motivation', 'lifescore', 'lifetime', 'quick', 'water', 'habits', 'meds', 'money', 'weight', 'creator', 'purchases', 'studies', 'goals', 'missed', 'trends'];
+const DASH_LABEL = { focus: 'pri_focus_sec', plan: 'nav_plan', lifetime: 'dash_lifetime', studies: 'nav_studies', goals: 'nav_goals', motivation: 'motivation', lifescore: 'life_score', water: 'water', quick: 'quick_add', habits: 'nav_habits', meds: 'medicines', money: 'nav_finance', weight: 'nav_fitness', creator: 'nav_creator', purchases: 'nav_purchases', missed: 'missed_activities', trends: 'home_trends' };
+const dashOrder = () => { const o = (S.dash && S.dash.order || []).filter(x => DASH_SECTIONS.includes(x)); DASH_SECTIONS.forEach(x => { if (!o.includes(x)) { if (x === 'focus') o.unshift(x); else if (x === 'plan') o.splice(o.includes('focus') ? 1 : 0, 0, x); else if (x === 'lifetime') o.splice(o.includes('lifescore') ? o.indexOf('lifescore') + 1 : o.length, 0, x); else o.push(x); } }); return o; };
 const dashHidden = () => new Set((S.dash && S.dash.hidden) || []);
-const HOME_SIMPLE = ['focus', 'plan', 'motivation', 'quick', 'habits', 'meds', 'money', 'missed'];
+const HOME_SIMPLE = ['focus', 'plan', 'lifetime', 'motivation', 'quick', 'habits', 'meds', 'money', 'missed'];
 const homeFull = () => S.homeFull != null ? !!S.homeFull : !!(S.dash && ((S.dash.order || []).length || (S.dash.hidden || []).length));
 ACT.homeMode = async () => { await saveS({ homeFull: !homeFull() }); refresh(); };
 VIEWS.home = {
@@ -10511,6 +10819,7 @@ VIEWS.home = {
       water: () => waterCard(),
       trends: () => homeTrends(),
       lifescore: () => lifeScore(),
+      lifetime: () => lifetimeCard(),
       quick: () => h`<div class="quick span" role="group" aria-label="${t('quick_add')}"><span class="muted small">${t('quick_add')}</span><button class="chip" data-act="addExpense">${ic('plus', 13)} ${t('expense')}</button><button class="chip" data-act="addIncome">${ic('plus', 13)} ${t('income')}</button><button class="chip" data-act="addWeight">${ic('plus', 13)} ${t('weight')}</button><button class="chip" data-act="addWorkout">${ic('plus', 13)} ${t('workout')}</button><button class="chip" data-act="hbNew">${ic('plus', 13)} ${t('habit')}</button><button class="chip" data-act="medNew">${ic('plus', 13)} ${t('medicine')}</button><button class="chip" data-act="wlNew">${ic('plus', 13)} ${t('wish')}</button><button class="chip" data-act="ideaNew">${ic('plus', 13)} ${t('idea')}</button><button class="chip" data-act="nNew">${ic('plus', 13)} ${t('note')}</button></div>`,
       habits: () => dashCard('habits', t('nav_habits'), 'habits', hs.length ? h`<div class="hero-row">${ring(hr.pct, 78)}<div><div class="big sm">${p === 'day' ? `${hr.done}/${todayN}` : `${hr.done}/${hr.sched}`}</div><div class="muted small">${p === 'day' ? t('habits_done_today') : t('completion')}</div>${hr.missed ? h`<div class="bad small">${t('n_missed', { n: hr.missed })}</div>` : ''}</div></div>` : h`<p class="muted small">${t('no_habits_yet')}</p>`),
       meds: () => dashCard('health', t('medicines'), 'pill', DB.all('medicines').length ? (p === 'day' ? (slots.length ? h`<div class="list compact">${slots.slice(0, 5).map(s => h`<div class="row-item static"><span class="time">${fmtTime(s.tm)}</span><span class="rmain"><b>${s.med.name}</b></span>${stBadge(s.state)}${s.state !== 'taken' ? h`<button class="btn sm primary" data-act="dashDose" data-nosound="1" data-m="${s.med.id}" data-d="${td}" data-tm="${s.tm}" aria-label="${t('mark_taken')}">${ic('check', 14)}</button>` : ''}</div>`)}</div>${slots.length > 5 ? h`<p class="muted small">+${slots.length - 5}</p>` : ''}` : h`<p class="muted small">${t('no_doses_today')}</p>`) : h`<div class="mini-stats"><span><b>${mt}</b>${t('completed')}</span><span class="${mm ? 'bad' : ''}"><b>${mm}</b>${t('missed')}</span><span><b>${(mt + mm) ? Math.round(mt / (mt + mm) * 100) + '%' : '—'}</b>${t('adherence')}</span></div>`) : h`<p class="muted small">${t('no_meds_yet')}</p>`),
@@ -10777,7 +11086,7 @@ const DEMO_SECS = [
   ['purchases', 'Purchases', 'வாங்குதல்', ['wishlist']],
   ['creator', 'Creator Studio', 'Creator Studio', ['ideas', 'audience', 'videos', 'deals', 'snippets']],
   ['freelance', 'Freelancing', 'Freelancing', ['flClients', 'flProjects']],
-  ['studies', 'Studies', 'படிப்பு', ['subjects', 'studySessions', 'studyNotes']],
+  ['studies', 'Focus', 'ஃபோக்கஸ்', ['subjects', 'studySessions', 'studyNotes']],
   ['goals', 'Goals', 'இலக்குகள்', ['goals', 'goalMilestones', 'goalTasks']],
   ['notes', 'Notes', 'குறிப்புகள்', ['notes']]];
 const demoStores = secs => new Set(DEMO_SECS.filter(x => !secs || secs.includes(x[0])).flatMap(x => x[3]));
@@ -10871,7 +11180,7 @@ function setAudio() {
 const musOpts = (cur, inherit) => h`${inherit ? h`<option value="" ${!cur ? 'selected' : ''}>${t('use_default')}</option>` : ''}${Object.entries(MUSIC_THEMES).map(([k, v]) => h`<option value="${k}" ${cur === k ? 'selected' : ''}>${t(v.name)}</option>`)}<option value="off" ${cur === 'off' ? 'selected' : ''}>${t('music_off_section')}</option>`;
 function setStorageBody() {
   return h`<div class="notice warn">${ic('alert', 18)} <span>${t('storage_warning')}</span></div><div class="row"><button class="btn" data-act="persistAsk">${ic('shield', 14)} ${t('request_persist')}</button><button class="btn primary" data-act="go" data-r="data">${ic('data', 14)} ${t('backup_now')}</button></div><p class="muted small">${t('no_sync')}</p>
-  <div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>`;
+  <div class="notice">${ic('shield', 18)} <span>${t('med_disclaimer')}</span></div>${resetCard()}`;
 }
 const setCustomize = () => h`<section class="card">${layoutHtml()}</section>${priorityCard()}${navOrderCard()}${navBarCard()}<section class="card">${tabOrderHtml()}</section>`;
 VIEWS.settings = {
@@ -12410,6 +12719,13 @@ ACT.fontDel = async d => {
 /* 28-whatsnew.js */
 /* ================= WHAT'S NEW: release notes shown in notifications after every update ================= */
 const RELEASES = [
+  { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.53.0', date: '2027-01-01', items: ['wn_v1530'] },
+  { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.52.2', date: '2027-01-01', items: ['wn_v1522'] },
+  { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.52.1', date: '2027-01-01', items: ['wn_v1521'] },
+  { id: '2027-01-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.52.0', date: '2027-01-01', items: ['wn_v1520'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.51.1', date: '2026-12-31', items: ['wn_v1511'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.51.0', date: '2026-12-31', items: ['wn_v1510'] },
+  { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.50.1', date: '2026-12-31', items: ['wn_v1501'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.50.0', date: '2026-12-31', items: ['wn_v1500'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.5', date: '2026-12-31', items: ['wn_v1495'] },
   { id: '2026-12-zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz', v: '1.49.4', date: '2026-12-31', items: ['wn_v1494'] },
@@ -12945,7 +13261,7 @@ setTimeout(() => { try { vaInit(); } catch (e) { } }, 1200);
 
 /* ---------- settings UI ---------- */
 if (!IC.mic) IC.mic = '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
-const VMODS = [['home', 'Home', 'முகப்பு'], ['finance', 'Finance', 'நிதி'], ['health', 'Health', 'ஆரோக்கியம்'], ['fitness', 'Fitness', 'உடற்பயிற்சி'], ['habits', 'Habits', 'பழக்கங்கள்'], ['purchases', 'Purchases', 'வாங்குதல்'], ['creator', 'Creator Studio', 'கிரியேட்டர்'], ['freelance', 'Freelancing', 'ஃப்ரீலான்ஸ்'], ['notes', 'Notes', 'குறிப்புகள்'], ['studies', 'Studies', 'படிப்பு'], ['goals', 'Goals', 'இலக்குகள்'], ['data', 'Import & Export', 'இறக்குமதி/ஏற்றுமதி'], ['settings', 'Settings', 'அமைப்புகள்']];
+const VMODS = [['home', 'Home', 'முகப்பு'], ['finance', 'Finance', 'நிதி'], ['health', 'Health', 'ஆரோக்கியம்'], ['fitness', 'Fitness', 'உடற்பயிற்சி'], ['habits', 'Habits', 'பழக்கங்கள்'], ['purchases', 'Purchases', 'வாங்குதல்'], ['creator', 'Creator Studio', 'கிரியேட்டர்'], ['freelance', 'Freelancing', 'ஃப்ரீலான்ஸ்'], ['notes', 'Notes', 'குறிப்புகள்'], ['studies', 'Focus', 'ஃபோக்கஸ்'], ['goals', 'Goals', 'இலக்குகள்'], ['data', 'Import & Export', 'இறக்குமதி/ஏற்றுமதி'], ['settings', 'Settings', 'அமைப்புகள்']];
 function voiceBody() {
   const c = vaCfg(), sup = vaHas(); vaLoadVoices();
   if (!sup) return h`<p class="muted">${vt('This browser has no speech support, so the Voice Assistant cannot run here. Try Chrome, Edge or Safari, or open Life OS directly in your browser instead of inside another app.', 'இந்த உலாவியில் speech ஆதரவு இல்ல. Chrome, Edge அல்லது Safari-ல் முயற்சி பண்ணு, அல்லது வேறு ஆப்புக்குள் இல்லாமல் நேரடியாக உலாவியில் திற.')}</p>`;
@@ -13193,7 +13509,7 @@ const vaLimit = { q: 1, b: 3, d: 6 };
 
 /* Automatic speech stays short: Quick = greeting + 1 fact, otherwise up to 2 facts. Detailed is reserved for Explain. */
 /* Automatic speech is plain and short: a time greeting with the name, then "You are in <page>" / "<page>, <tab> tab". No motivation, no data dump. */
-const VNAMES = { home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import and Export', settings: 'Settings', coins: 'Coins and Rewards' };
+const VNAMES = { home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Focus', goals: 'Goals', data: 'Import and Export', settings: 'Settings', coins: 'Coins and Rewards' };
 const vaTabName = k => String(k || '').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]+/g, ' ').trim().replace(/^./, x => x.toUpperCase());
 function vaAutoGreeting() { const c = vaCfg(), i = VLI[c.lang] || 0, b = vaBucket(new Date().getHours()), nm = vaName(); return `${VG[b][i]}${nm ? ', ' + nm : ''}.`; }
 function vaAutoMsg(mod, sub) {
@@ -13220,7 +13536,7 @@ const VMOD_WORDS = {
   health: ['health', 'medicine', 'ஆரோக்கியம்', 'ஹெல்த்', 'மருந்து', 'ഹെൽത്ത്', 'ആരോഗ്യം', 'മരുന്ന്'], fitness: ['fitness', 'workout', 'exercise', 'gym', 'உடற்பயிற்சி', 'ஃபிட்னஸ்', 'வொர்க்அவுட்', 'ഫിറ്റ്നസ്', 'വർക്കൗട്ട്', 'വ്യായാമം'],
   habits: ['habit', 'habits', 'பழக்க', 'ஹாபிட்', 'ஹேபிட்', 'ஹேபிட்ஸ்', 'ശീല', 'ഹാബിറ്റ്'], purchases: ['purchase', 'purchases', 'wishlist', 'shopping', 'வாங்க', 'பர்ச்சேஸ்', 'വാങ്ങ', 'പർച്ചേസ്'],
   creator: ['creator', 'studio', 'video', 'content', 'கிரியேட்டர்', 'ஸ்டுடியோ', 'வீடியோ', 'ക്രിയേറ്റർ', 'വീഡിയോ'], freelance: ['freelance', 'freelancing', 'client', 'ஃப்ரீலான்ஸ்', 'ஃப்ரீலான்சிங்', 'ഫ്രീലാൻസ്', 'ക്ലയന്റ്'],
-  notes: ['note', 'notes', 'குறிப்பு', 'நோட்ஸ்', 'കുറിപ്പ്', 'നോട്ട്'], studies: ['stud', 'learn', 'படிப்பு', 'ஸ்டடீஸ்', 'പഠന', 'സ്റ്റഡീസ്'], goals: ['goal', 'goals', 'இலக்கு', 'கோல்ஸ்', 'ലക്ഷ്യ', 'ഗോൾ'],
+  notes: ['note', 'notes', 'குறிப்பு', 'நோட்ஸ்', 'കുറിപ്പ്', 'നോട്ട്'], studies: ['focus', 'stud', 'learn', 'ஃபோக்கஸ்', 'ஃபோகஸ்', 'போக்கஸ்', 'ഫോക്കസ്', 'फोकस', 'படிப்பு', 'ஸ்டடீஸ்', 'പഠന', 'സ്റ്റഡീസ്'], goals: ['goal', 'goals', 'இலக்கு', 'கோல்ஸ்', 'ലക്ഷ്യ', 'ഗോൾ'],
   data: ['backup', 'import', 'export', 'data', 'பேக்கப்', 'பேக் அப்', 'இம்போர்ட்', 'ബാക്കപ്പ്', 'ഇംപോർട്ട്'], settings: ['setting', 'settings', 'செட்டிங்', 'அமைப்பு', 'സെറ്റിംഗ്'],
 };
 const VW_OPEN = ['open', 'go to', 'show', 'take me', 'ஓப்பன்', 'திற', 'காட்டு', 'போ', 'തുറക്ക', 'കാണിക്ക', 'പോകൂ'];
@@ -13229,8 +13545,8 @@ const VW_PEND = ['pending', 'left', 'remaining', 'how many', 'பெண்டி
 const VW_WORK = ['workout', 'exercise', 'today\'s plan', 'வொர்க்அவுட்', 'உடற்பயிற்சி', 'வொர்க்', 'വർക്കൗട്ട്', 'വ്യായാമം'];
 const vaHas2 = (s, list) => list.some(w => s.includes(w));
 const vaFindMod = s => { let best = null; for (const [m, ws] of Object.entries(VMOD_WORDS)) if (vaHas2(s, ws.map(w => w.toLowerCase()))) { best = best || m; } return best; };
-const NAV_LABELS_EN = { plan: 'Today Plan', home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import and Export', settings: 'Settings' };
-const NAV_LABELS_TA = { plan: 'Today Plan', home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Studies', goals: 'Goals', data: 'Import Export', settings: 'Settings' };
+const NAV_LABELS_EN = { plan: 'Today Plan', home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Focus', goals: 'Goals', data: 'Import and Export', settings: 'Settings' };
+const NAV_LABELS_TA = { plan: 'Today Plan', home: 'Home', finance: 'Finance', health: 'Health', fitness: 'Fitness', habits: 'Habits', purchases: 'Purchases', creator: 'Creator Studio', freelance: 'Freelancing', notes: 'Notes', studies: 'Focus', goals: 'Goals', data: 'Import Export', settings: 'Settings' };
 const NAV_LABELS_ML = NAV_LABELS_TA;
 const VUNK = ['Sorry, I didn\'t get that. Try "Open Finance", "How many habits are pending?", "What is today\'s workout?" or "Explain my goals".', 'மன்னிக்கணும், புரியல. "Finance திற", "எத்தனை habits மீதம்?", "இன்னைக்கு workout என்ன?" அல்லது "goals விளக்கு" சொல்லு.', 'ക്ഷമിക്കണം, മനസ്സിലായില്ല. "ഫിനാൻസ് തുറക്കൂ", "എത്ര ശീലങ്ങൾ ബാക്കി?", "ഇന്നത്തെ വർക്കൗട്ട് എന്ത്?" അല്ലെങ്കിൽ "ഗോൾസ് വിശദീകരിക്കൂ" എന്ന് പറയൂ.'];
 ACT.vaListen = () => {
@@ -13906,7 +14222,9 @@ function vfWake() {
   VFACE.last = Date.now(); if (VFACE.hold && Date.now() < VFACE.hold) return; VFACE.hold = 0; const root = document.documentElement;
   if (VFACE.state !== 'awake') { if (VFACE.state === 'sleep') VFACE.wokeAt = Date.now(); VFACE.state = 'awake'; root.classList.remove('va-drowsy', 'va-sleep'); }
 }
+let _vfT = 0;
 function vfActivity(e) {
+  if (e.type === 'pointermove' || e.type === 'mousemove' || e.type === 'touchmove') { const n = performance.now(); if (n - _vfT < 40) return; _vfT = n; }
   if (e.type === 'pointerdown' && VFACE.state === 'sleep' && vfEl() && vfEl().contains(e.target)) VFACE.wasAsleep = Date.now();
   let p = e; if (e.touches && e.touches[0]) p = e.touches[0];
   if (!(VFACE.hold && Date.now() < VFACE.hold)) vfWake();
@@ -14485,9 +14803,11 @@ function rbGazeLoop(now) {
 function rbGlance(dx, dy, ms) { RBG.gx = dx; RBG.gy = dy; rbGazeRun(); clearTimeout(rbGlance.t); rbGlance.t = setTimeout(() => { RBG.gx = 0; RBG.gy = 0; rbGazeRun(); }, ms || 900); }
 /* look at a screen point (used while a game object moves) */
 function rbLookAt(px, py, ms) { const m = document.querySelector('.rb-game') || document.querySelector('.rb-main') || document.querySelector('.rb'); if (!m) return; const r = m.getBoundingClientRect(); RBG.ovr = { x: (px - (r.left + r.width / 2)) / 220, y: (py - (r.top + r.height / 2)) / 220, until: Date.now() + (ms || 500) }; rbGazeRun(); }
+let _rbPT = 0, _rbR = null, _rbRT = 0;
 function rbPointer(e) {
+  const now = performance.now(); if (e.type !== 'touchstart' && now - _rbPT < 40) return; _rbPT = now;
   let p = e; if (e.touches && e.touches[0]) p = e.touches[0]; if (!p || typeof p.clientX !== 'number') return;
-  const m = document.querySelector('.rb-main'); if (!m) return; const r = m.getBoundingClientRect(); if (!r.width) return;
+  if (!_rbR || now - _rbRT > 300) { const m = document.querySelector('.rb-main'); if (!m) return; _rbR = m.getBoundingClientRect(); _rbRT = now; } const r = _rbR; if (!r.width) return;
   rbGazeSet((p.clientX - (r.left + r.width / 2)) / (innerWidth * .42), (p.clientY - (r.top + r.height / 2)) / (innerHeight * .42));
 }
 ['pointermove', 'touchstart', 'touchmove'].forEach(ev => addEventListener(ev, rbPointer, { passive: true, capture: true }));
@@ -15636,9 +15956,9 @@ const GUIDE = [
     ['நோட்ஸ் பகுதியில் ஐடியாக்களையும் நினைவில் வைக்க வேண்டியவற்றையும் எழுதலாம். புதிய குறிப்பை சேர்த்து எப்போது வேண்டுமானாலும் திருத்தலாம் அல்லது நீக்கலாம். ஹோமில் குயிக் ஆட் மூலமும், உதவியாளரிடம் பேசியும் குறிப்பு சேர்க்கலாம்.',
       'നോട്ട്സിൽ ആശയങ്ങളും ഓർത്തുവെക്കേണ്ടവയും എഴുതാം. പുതിയ കുറിപ്പ് ചേർത്ത് എപ്പോൾ വേണമെങ്കിലും എഡിറ്റ് ചെയ്യുകയോ ഒഴിവാക്കുകയോ ചെയ്യാം. ഹോമിലെ ക്വിക്ക് ആഡ് വഴിയും അസിസ്റ്റന്റിനോട് സംസാരിച്ചും കുറിപ്പ് ചേർക്കാം.',
       'नोट्स में विचार और याद रखने वाली बातें लिखें। नया नोट जोड़ें और कभी भी बदलें या हटाएँ। होम के क्विक ऐड से या असिस्टेंट से बोलकर भी नोट जोड़ सकते हैं।']),
-  g('studies', 'book', 'studies', 'Studies', 'Study with a timer, subjects and notes.',
-    ['Open Studies and add your subjects.', 'Use the Timer tab in Pomodoro or Stopwatch mode to study with focus.', 'Keep study notes in the Notes tab and see Overview for progress.'],
-    ['Overview', 'Timer (Pomodoro / Stopwatch)', 'Subjects', 'Notes'],
+  g('studies', 'book', 'studies', 'Focus', 'Focus timer for study, work, editing, drawing or your own activities, with analytics, subjects and notes.',
+    ['Open Focus, pick what you are working on (Study, Work, Editing, Drawing or your own) and start the timer.', 'Use the Analytics tab to see time per activity for today, week or month; the Subjects tab is for study subjects.', 'Keep study notes in the Notes tab and see Overview for progress.'],
+    ['Focus', 'Analytics', 'Overview', 'Study timer', 'Subjects', 'Notes'],
     'study exam learn pomodoro subject school course',
     ['ஸ்டடீஸ் பகுதியில் பாடங்களைச் சேர்க்கலாம். டைமர் டேபில் பொமோடோரோ அல்லது ஸ்டாப்வாட்ச் முறையில் கவனத்துடன் படிக்கலாம். நோட்ஸ் டேபில் படிப்புக் குறிப்புகளை வைக்கலாம். ஓவர்வியூவில் முன்னேற்றத்தைப் பார்க்கலாம்.',
       'സ്റ്റഡീസിൽ വിഷയങ്ങൾ ചേർക്കാം. ടൈമർ ടാബിൽ പൊമോഡോറോ അല്ലെങ്കിൽ സ്റ്റോപ്പ് വാച്ച് മോഡിൽ ശ്രദ്ധയോടെ പഠിക്കാം. നോട്ട്സ് ടാബിൽ പഠന കുറിപ്പുകൾ സൂക്ഷിക്കാം. ഓവർവ്യൂവിൽ പുരോഗതി കാണാം.',
@@ -16087,6 +16407,53 @@ function demoWatch() {
 /* 53a-demo-qr.js */
 const DEMO_QR = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAABCGlDQ1BJQ0MgUHJvZmlsZQAAeJx9kK1Ow1AYhp8DS/gJBMEEAnHExAxkIAhiaogGRwok61DtWVeztc1pCTcADoHFkRnuYLsF3EhIECguYSEBTU4bcmbKq568ecT7fSBeAGotGMW5dp2O7Ho9ufKJQFDEV1lKdQT8vJfu294/XlXW+mGmgDnQ0F2vB6IO1KOSm4aDktuGb/I0B3FmWF+4JyD6QDNa4GCBVaqNfw+0R8NrZXezEcaX58AqsEuGi0PH3F8qyRiOv2H5wXbBI0zvYOfDdo0n2LqFycx29iepr/2iqgFLgwF8PcOmB9uvsH7194iKbbLY5pCQEDEkRHJKjGIfySEtDjj6BabWPz+CHaivAAAFzklEQVR42u2bT47j1hHGf0USpoAYJo0skoUD8gaZLL0ij+KbkH2L7II5ST8BQZCd5wZhB1nYQOChbAemAPb7siAlUWqpRbW7PWO3uBLET4+PVa+qvvojEzOvZcDs6woNsPHKV5GsXqbrALN8bWZmKdrcLg9Xra9yfeTXR4TlTy0rCklSnbUAhToTm8+Sp5IkUbjtquX093n74KvJBtzeV+m81/K/ErleuKoH2iPQaPLZPPaO2CNoU3Dv3hyuujKz8XO9SpGxzBfA8i8pwJ1ZNHOvzdURPYQu5kPjHiq16wC4S3oqNavFvA3UQH+NBU+DRke++z1AWED2j7tTUAUC7L8G4Iys+VIfyA/8RiKMPfJa+QSaSB5YW6ibcrWQAesIiqUtgEzqD57WHT6xfF0GU86HussMJqDUIm0hfeMi6mp1yAfGK2tDj1zSmSiauEcua8Otlid8gKcE+Vfn3uqdXRjk6WAwi8CARTS1JG2vFlNdtIBcJomqSXZ35a5yfRnongrQ4KCqjdTjqQoYMGwINIk8FG0sabTMQt0pg7mq4DFoC0aZn6dkN5bH8nb79g89klstTCz/3IHdjqHlgRkeRK+rCn4mVH9zAG5MKuIOVG/SndBXhSPuVTiQ1BAKSHqTXNKBHISiUhtKUhtv3Vt6VcElBrNjYfme5Bb7TJiqAZMaYg0RRnKEPVCoN9VkHQwqcOnICvqJ2USTBLL9hQn0xw61GWR/x7MKeVCTSGPUIRtjS5dIdTUJGw1+kLoOSXbXQe0e3Wt5NZhT0PxcSXEQuA1q8QCx3/isjRrb2O+CfPCRSeDfsxNpsg+719MGo5pwy7uKr3/S4HdCkb1vzVOoDXsKOSRHLEHWDkobs8lQFGpDTzVQtscJdHktfe0fkYnBdINF7GXpve1sKICiQYH0NgWzA1neB7opkw7Gyn6Kn1Ri2ote69OZ0OaiVYP50HQm1F20AZsPzU/mME3cD+d+zGQohrK+G5xZk3X4/cRkq29zzcYEAqBpMdvP8LfH5TO+OHi74NRe3xC+wNH+O+u50Hv+OdsTlsuXMMN/HboWv62SdeFGTzdlstmw2W3DvZlVd4sTq9YXbeC7o6if9VrlqX0cXfXHmavml7o3e6ak/73kN5qAsKeSfuiAgSjLDV2zHjmSHoYcZrdIP0L3Iox7QvEvmi+BYD7ULpBrPR9azofmMxuX+dbZ2JGM07GOsFvdxR6yu8WnQNyat/ouDf3ZuvYfF8GczinAV7MPYVjPhn4x2xHpI6YOEeD4JoIaPrmfNps9NO3UtnqApIdK6kyMSWaT9GzDlDuiguCEmF5PDuNnd/qj0zm3lSuLoNC30caxkTWYzIpvfydJDdobtiinDC8fH9f1E9Zzncu4KMJQNLCtJEvqRfa+RaozSSqmpS+A+mbwlct0HRl3n6ejJ5QtyzNNl99KDlM+ZytsW6Ip84eRKH9YUAvl7fZtioys3dYB7NaNnf71jhVHR4Ls8Lj+2cZN/IceYvll3VsEJH8FseyAuh6j4erzbUxsWuuD7SBTj2oI/ZZ/qQO5sTVDuD/IxNme6Ysewl+RGQZGecjC7NGumaku1O0KZw3h0DvzJ1phdlhjWMw+2s3VYB5Ckw5495/Yb1OSUUw/fu8p3HT4kghY/WlX/1mWIKu5TyLcNXI/K3RSJZsMX2pMI0NBpt6koRU2dMeOFir9ieTg9fRhnsG4p0G7R+NUX7ZfLIx1MHw5BP/VAshXFmGWc29m5epIiebaZr4Mmg98qT0DDe+NrL0328T1ZWpSDcjOKLzcv30C+noHmeozOcxm3sUgr1pQpSaIxyB/o69/ejidJGjc6Pz8hg9X9ZvHg3x6pAJyhJL5F6FkZ53mkzihf9bhy8WR2fLDls04fBn3UDiGgXGAZR7/L+DmqM968HKLJx6Xq3ubTFSOf6foxuqLqU46qCjUg+Sikz5LkHZQ2+2YTD6mggOmfvVZF3T67fpXrw8N/T8jeSliucTe7AAAAABJRU5ErkJggg==';
 
+/* 54-reset-all.js */
+/* ================= Reset everything (Settings → General → Safety) =================
+   Safe by design: 1) type DELETE exactly  2) "Are you sure?" whose Confirm button only unlocks after a 10 s loading bar.
+   A backup can be downloaded first, and any JSON backup can be imported again later. */
+const RS = { timer: 0 };
+function rsClose() { clearInterval(RS.timer); RS.timer = 0; const o = document.getElementById('rs-dlg'); if (o) o.remove(); }
+function rsShell(inner) {
+  rsClose(); const ov = document.createElement('div'); ov.className = 'overlay top'; ov.id = 'rs-dlg';
+  ov.innerHTML = `<div class="modal sm" role="alertdialog" aria-modal="true"><div class="mb">${inner}</div></div>`; document.body.appendChild(ov);
+  ov.addEventListener('click', e => { if (e.target === ov) rsClose(); const a = e.target.closest('[data-rs]'); if (a) rsDo(a.dataset.rs); });
+  return ov;
+}
+function rsStep1() {
+  const ov = rsShell(`<div class="cico bad">${ic('alert', 26)}</div><h3>${esc(vt('Reset everything?', 'எல்லாத்தையும் reset பண்ணனுமா?'))}</h3>
+  <p class="muted">${esc(vt('This deletes ALL your data on this device (habits, finance, health, notes, settings, themes, history) and refreshes the app like a new install. It cannot be undone.', 'இந்த device-ல உள்ள உன் எல்லா data-வும் (habits, finance, health, notes, settings, themes, history) அழிஞ்சு app புதுசா install பண்ண மாதிரி ஆகும். திரும்ப எடுக்க முடியாது.'))}</p>
+  <button class="btn" data-rs="backup" style="margin-bottom:10px">${ic('download', 16)} ${esc(vt('Download a backup first (recommended)', 'முதல்ல backup download பண்ணு (நல்லது)'))}</button>
+  <label class="field"><span class="lbl">${esc(vt('Type DELETE (capital letters) to continue', 'தொடர DELETE (capital letters) என்று type பண்ணு'))}</span><input class="inp" id="rs-in" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE"></label>
+  <div class="row" style="margin-top:12px"><button class="btn" data-rs="cancel">${esc(t('cancel'))}</button><button class="btn danger" id="rs-next" data-rs="next" disabled>${esc(vt('Continue', 'தொடர்'))}</button></div>`);
+  const inp = ov.querySelector('#rs-in'), nx = ov.querySelector('#rs-next');
+  inp.addEventListener('input', () => { nx.disabled = inp.value.trim() !== 'DELETE'; }); setTimeout(() => inp.focus(), 30);
+}
+function rsStep2() {
+  const SEC = 10, ov = rsShell(`<div class="cico bad">${ic('alert', 26)}</div><h3>${esc(vt('Are you sure?', 'நிச்சயமா?'))}</h3>
+  <p class="muted">${esc(vt('Last chance. Everything will be erased from this device.', 'கடைசி வாய்ப்பு. இந்த device-ல எல்லாம் அழிக்கப்படும்.'))}</p>
+  <div class="prog" style="margin:14px 0"><i id="rs-bar" style="width:0%;transition:width .1s linear"></i></div><div class="muted small center" id="rs-sec">${SEC}s</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-rs="cancel">${esc(t('cancel'))}</button><button class="btn danger" id="rs-ok" data-rs="wipe" disabled>${esc(vt("OK, I'm sure", 'சரி, நிச்சயம்'))}</button></div>`);
+  const t0 = Date.now(), bar = ov.querySelector('#rs-bar'), sec = ov.querySelector('#rs-sec'), ok = ov.querySelector('#rs-ok');
+  RS.timer = setInterval(() => { const e = Date.now() - t0, p = Math.min(1, e / (SEC * 1000)); bar.style.width = p * 100 + '%'; sec.textContent = p >= 1 ? vt('Ready', 'தயார்') : Math.ceil(SEC - e / 1000) + 's'; if (p >= 1) { ok.disabled = false; clearInterval(RS.timer); RS.timer = 0; } }, 100);
+}
+async function rsWipe() {
+  const ok = document.getElementById('rs-ok'); if (!ok || ok.disabled) return; ok.disabled = true; ok.textContent = '…';
+  try {
+    window.__wiping = true; await DB.clearAll();
+    try { localStorage.clear(); sessionStorage.clear(); } catch (e) { }
+    try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) { }
+  } catch (e) { window.__wiping = false; toast(vt('Reset failed: ', 'Reset ஆகல: ') + (e.message || e), 'bad'); return rsClose(); }
+  location.hash = '#/home'; location.reload();
+}
+function rsDo(a) {
+  if (a === 'cancel') return rsClose();
+  if (a === 'backup') return doExport({ scope: 'all' });
+  if (a === 'next') { const i = document.getElementById('rs-in'); if (i && i.value.trim() === 'DELETE') rsStep2(); return; }
+  if (a === 'wipe') return rsWipe();
+}
+ACT.resetAll = () => { if (IS_DEMO) return demoPromo ? demoPromo('reset') : 0; rsStep1(); };
+const resetCard = () => IS_DEMO ? '' : h`<div class="notice bad" style="margin-top:14px">${ic('alert', 18)} <span><b>${vt('Danger zone', 'Danger zone')}</b><br>${vt('Delete all history and refresh the whole app. Needs typing DELETE and a 10 second confirmation.', 'எல்லா history-யும் அழிச்சு app-ஐ புதுசா refresh பண்ணும். DELETE type பண்ணனும், 10 வினாடி confirmation உண்டு.')}</span></div><div class="row"><button class="btn danger" data-act="resetAll">${ic('trash', 16)} ${vt('Reset everything', 'எல்லாத்தையும் reset')}</button></div>`;
+
 /* 99-main.js */
 /* ================= APP SHELL, ROUTER, REMINDERS ================= */
 const NAV = [['home', 'home'], ['plan', 'check'], ['finance', 'wallet'], ['health', 'health'], ['fitness', 'fitness'], ['habits', 'habits'], ['purchases', 'cart'], ['creator', 'video'], ['freelance', 'briefcase'], ['notes', 'notes'], ['studies', 'book'], ['goals', 'target'], ['data', 'data'], ['settings', 'settings']];
@@ -16110,7 +16477,7 @@ function shell() {
   const link = ([k, i]) => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}" ${k === r ? raw('aria-current="page"') : ''}>${navIc(k, i, 20)}<span>${k === 'creator' ? t('nav_creator_s') : t('nav_' + k)}</span></a>`;
   const mn = k => h`<a class="nl ${k === r ? 'on' : ''}" ${mcAttr(k)} href="#/${k}">${navIc(k, NAV.find(n => n[0] === k)[1], 22)}<span>${t('nav_' + k)}</span></a>`;
   $('#app').innerHTML = h`<aside class="sidebar"><div class="brand">${ic('sparkle', 22)}<b>${t('app_name_short')}</b>${vaHeadBtn('side')}</div><nav aria-label="Main">${sideNav(link)}</nav>${S.music.on ? h`<button class="mini" id="mini-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 16)} <span>${t('background_music')}</span><span class="mini-nx" role="button" tabindex="0" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 14)}</span></button>` : ''}<div class="side-foot muted small">v${APP_VERSION}</div></aside>
-  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${r === 'home' && S.music.on ? h`<button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}" hidden>${ic('next', 16)}</button>` : ''}${vaHeadBtn('bar')}${r === 'home' ? h`<button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button>` : ''}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
+  <div class="content"><header class="appbar ${r === 'home' ? 'home' : 'sub'}">${r === 'home' ? '' : h`<button class="ab" data-act="navBack" aria-label="${t('back')}">${ic('left', 22)}</button>`}${r === 'home' ? h`<button class="ab" data-act="openMenu" aria-label="${t('shortcuts')}">${ic('dots', 22)}</button>` : ''}<div class="abt"><b>${r === 'layout' ? t('customize') : r === 'whatsnew' ? t('wn_title') : r === 'founder' ? t('founder_profile') : r === 'hub' ? t('all_dashboards') : t('nav_' + r)}</b><small>${S.name || t('app_name_short')}</small></div>${r === 'home' ? h`<button class="ab" data-act="searchOpen" aria-label="${t('search_all')}">${ic('search', 22)}</button><span id="bellslot">${raw(bellHtml())}</span><span id="coinslot">${coinChip()}</span>` : ''}${r === 'home' && S.music.on ? h`<button class="ab ab-skip ab-prev" id="ab-prev" data-act="bgPrev" data-nosound="1" aria-label="${t('prev') || 'Previous'}">${ic('prev', 16)}</button><button class="ab ab-music" id="ab-music" data-act="miniMusic" data-nosound="1" aria-label="${t('background_music')}">${ic('music', 20)}</button><button class="ab ab-skip ab-next" id="ab-next" data-act="bgNext" data-nosound="1" aria-label="${t('next')}">${ic('next', 16)}</button>` : ''}${vaHeadBtn('bar')}${r === 'home' ? h`<button class="ab bkb" data-act="quickBackup" hidden aria-label="${t('bk_now')}" title="${t('bk_now')}">${ic('download', 22)}</button><button class="ab" data-act="go" data-r="founder" aria-label="${t('founder_profile')}">${ic('user', 22)}</button>` : ''}${r === 'settings' || r === 'layout' ? '' : h`<button class="ab" data-act="toolsOpen" aria-label="${t('sc_tools')}" title="${t('sc_tools')}">${ic('wrench', 22)}</button>`}<button class="ab" data-act="${r === 'home' ? 'dashEdit' : r === 'settings' || r === 'layout' ? 'goHome' : 'goSettings'}" aria-label="${t('nav_settings')}">${ic(r === 'settings' || r === 'layout' ? 'x' : 'settings', 22)}</button></header><main id="view" tabindex="-1"></main></div>
   <nav class="bottomnav" aria-label="Main">${MOBILE_L.map(mn)}<button class="fab" data-act="quickMenu" aria-label="${t('quick_add')}">${ic('plus', 28)}</button>${MOBILE_R.map(mn)}<button class="nl ${MOBILE_NAV.includes(r) ? '' : 'on'}" data-act="moreMenu">${ic('more', 22)}<span>${t('more')}</span></button></nav>`.s; updateBk(); try { bgMusicUi(); } catch (e) { }
 }
 ACT.navBack = () => history.back(); ACT.navFwd = () => history.forward(); ACT.goHome = () => go('home'); ACT.goSettings = () => go('settings');
@@ -16131,10 +16498,16 @@ const bgNext = () => {
 };
 const themeNow = () => Music.themeFor(Music.section);
 ACT.bgNext = bgNext;
+const bgPrev = () => {
+  if (hasOwnMusic()) return mpPrev();
+  const ids = Object.keys(MUSIC_THEMES), cur = Music.theme && ids.includes(Music.theme) ? Music.theme : themeNow(), pv = ids[(ids.indexOf(cur) - 1 + ids.length) % ids.length];
+  S.music = { ...S.music, map: { ...S.music.map, _all: pv } }; saveS({}); Music.theme = null; if (Music.playing) Music.setTheme(pv); toast(t(MUSIC_THEMES[pv].name), 'info', 1800);
+};
+ACT.bgPrev = bgPrev;
 function bgMusicUi() {
   const own = hasOwnMusic(), on = own ? !!MP.playing : Music.playing;
   $$('#mini-music,#ab-music').forEach(e => e.classList.toggle('on', on));
-  $$('.mini-nx,#ab-next').forEach(e => { e.hidden = !on; });
+  $$('.mini-nx').forEach(e => { e.hidden = !on; }); $$('#ab-next,#ab-prev').forEach(e => { e.classList.toggle('show', on); e.tabIndex = on ? 0 : -1; e.setAttribute('aria-hidden', String(!on)); });
 }
 function updateMiniMusic() { bgMusicUi(); }
 const MORE_HUE = { goals: '#0ea5a4', studies: '#6366f1', health: '#ef4466', fitness: '#f97316', habits: '#22c55e', purchases: '#f59e0b', creator: 'var(--accent)', freelance: '#0ea5e9', notes: '#eab308', data: '#06b6d4', settings: '#8b5cf6', finance: '#10b981', home: '#3b82f6' };
